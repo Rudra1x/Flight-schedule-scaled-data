@@ -12,3 +12,5 @@ MAX_WAIT_MINUTES = 360 # Maximum ground wait time to bound the graph size
 
 # Columns to drop (e.g., disruptions, as requested)
 DROP_COLUMNS = ["Unnamed: 10"]
+# Objective Function / Graph Weights
+COST_PER_MINUTE_IDLE = 1.0  # Base penalty for turnaround time

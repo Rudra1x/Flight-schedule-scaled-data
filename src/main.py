@@ -1,8 +1,9 @@
-# src/main.py
 import os
+import networkx as nx
+import pickle # Added for saving the graph object
 import config
 from data_processor import load_and_clean_data, engineer_features
-from graph_builder import generate_feasible_edges
+from graph_builder import generate_feasible_edges, build_directed_graph
 
 def main():
     # Ensure output directory exists
@@ -23,7 +24,22 @@ def main():
     
     # Step 3: Graph Edge Generation
     edges_df = generate_feasible_edges(processed_df)
+    os.makedirs(config.OUTPUT_DIR, exist_ok=True)
     
+    # Phase 1: Data Engineering
+    raw_df = load_and_clean_data(config.DATA_FILE)
+    processed_df = engineer_features(raw_df)
+    edges_df = generate_feasible_edges(processed_df)
+    
+    # Phase 2: Graph Construction
+    flight_graph = build_directed_graph(processed_df, edges_df)
+    
+    # Save the physical graph object for the QUBO decomposition step
+    graph_path = os.path.join(config.OUTPUT_DIR, "flight_network.gpickle")
+    with open(graph_path, 'wb') as f:
+        pickle.dump(flight_graph, f)
+        
+    print(f"NetworkX Graph saved to: {graph_path}")
     # Step 4: Save states for the next pipeline stage
     nodes_path = os.path.join(config.OUTPUT_DIR, "processed_nodes.csv")
     edges_path = os.path.join(config.OUTPUT_DIR, "feasible_edges.csv")
