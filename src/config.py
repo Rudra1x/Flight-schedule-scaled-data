@@ -9,7 +9,7 @@ LOG_DIR = os.path.join(BASE_DIR, "logs") # New: Log directory
 
 # Solver Parameters
 MIN_TAT_MINUTES = 35
-MAX_WAIT_MINUTES = 360
+MAX_WAIT_MINUTES = 720
 
 # Objective Function / Graph Weights
 COST_PER_MINUTE_IDLE = 1.0

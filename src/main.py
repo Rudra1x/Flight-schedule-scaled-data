@@ -9,6 +9,9 @@ from graph_builder import generate_feasible_edges, build_directed_graph
 from decomposition import create_time_windows, partition_with_louvain
 from qubo_builder import build_cluster_bqm, solve_bqm
 from route_stitcher import build_and_repair_routes
+from tail_assigner import assign_physical_tails
+from iterative_optimizer import run_iterative_improvement
+from exporter import export_schedule_to_csv
 
 def main():
     log.info("--- Starting Tail Assignment Pipeline ---")
@@ -22,7 +25,7 @@ def main():
     processed_df = engineer_features(raw_df)
     
     log.info(f"Total Scheduled Flights: {len(processed_df)}")
-    log.info(f"Total Unique Aircraft Needed (Theoretical Max): {processed_df['Aircraft Registration'].nunique()}")
+    log.info(f"Total Unique Aircraft Available in Fleet: {processed_df['Aircraft Registration'].nunique()}")
     
     edges_df = generate_feasible_edges(processed_df)
     log.info(f"Phase 1 Complete. Generated {len(edges_df)} feasible edges.")
@@ -45,7 +48,6 @@ def main():
     time_windows = create_time_windows(flight_graph)
     
     all_qubo_clusters = []
-    
     for tw in time_windows:
         clusters = partition_with_louvain(tw)
         all_qubo_clusters.extend(clusters)
@@ -65,7 +67,6 @@ def main():
     # ---------------------------------------------------------
     log.info("\n--- Phase 4: Sub-QUBO Optimization started ---")
     
-    # Good MLOps practice: Reloading from disk simulates a resumable pipeline
     if not os.path.exists(clusters_path):
         log.error(f"Could not find {clusters_path}. Please ensure Phase 3 completed.")
         return
@@ -73,8 +74,6 @@ def main():
     with open(clusters_path, 'rb') as f:
         all_qubo_clusters_loaded = pickle.load(f)
         
-    log.info(f"Loaded {len(all_qubo_clusters_loaded)} clusters from disk.")
-    
     optimized_sub_routes = []
     
     for cluster in all_qubo_clusters_loaded:
@@ -82,51 +81,64 @@ def main():
         window_id = cluster['window_id']
         sub_graph = cluster['graph']
         
-        # Skip trivial clusters (e.g., just 1 isolated flight)
         if sub_graph.number_of_nodes() < 2:
-            log.info(f"Window {window_id} | Cluster {cluster_id}: Skipped (Too small)")
             continue
             
         # 1. Build the QUBO
         bqm, penalty = build_cluster_bqm(sub_graph)
         
-        # 2. Solve the QUBO using Simulated Annealing + Steepest Descent
+        # 2. Solve using Simulated Annealing + Steepest Descent (Hybrid approach)
         selected_edges, energy = solve_bqm(bqm, num_reads=100)
-        
         optimized_sub_routes.extend(selected_edges)
         
         log.info(f"Window {window_id} | Cluster {cluster_id}: "
-                 f"Solved {len(bqm.variables)} vars. "
-                 f"Selected {len(selected_edges)} optimal connections. "
-                 f"(Energy: {energy:.2f})")
+                 f"Solved {len(bqm.variables)} vars. Energy: {energy:.2f}")
                  
-    # Save the optimized route fragments
     routes_path = os.path.join(config.OUTPUT_DIR, "optimized_sub_routes.pkl")
     with open(routes_path, 'wb') as f:
         pickle.dump(optimized_sub_routes, f)
-        
-    log.info(f"Phase 4 Complete. Total optimal connections found: {len(optimized_sub_routes)}")
-    log.info(f"Sub-routes saved to {routes_path}")    
+    log.info(f"Phase 4 Complete. Optimal connections saved to {routes_path}")
 
     # ---------------------------------------------------------
-    # Phase 5: Tail Path Construction & Global Repair
+    # Phase 5: Route Stitching & Global Repair
     # ---------------------------------------------------------
     log.info("\n--- Phase 5: Route Stitching & Global Repair started ---")
-    
-    # Stitch the fragments and repair window overlap conflicts
     final_routes = build_and_repair_routes(optimized_sub_routes, flight_graph)
-    
-    # Save the final unbroken routes
-    final_routes_path = os.path.join(config.OUTPUT_DIR, "final_candidate_routes.pkl")
-    with open(final_routes_path, 'wb') as f:
-        pickle.dump(final_routes, f)
-        
     log.info(f"Phase 5 Complete. Generated {len(final_routes)} flyable aircraft schedules.")
     
-    # Display a sample of the results
-    log.info("\n--- Sample Optimized Aircraft Routes ---")
-    for i in range(min(5, len(final_routes))):
-        log.info(f"Route {i+1}: {' -> '.join(final_routes[i])}")
+    # ---------------------------------------------------------
+    # Phase 11: Final Physical Tail Assignment
+    # ---------------------------------------------------------
+    log.info("\n--- Phase 11: Final Tail Assignment started ---")
+    
+    # Capture both the assigned schedule and the orphaned routes
+    physical_schedule, unassigned_routes = assign_physical_tails(final_routes, processed_df)
+    
+    # ---------------------------------------------------------
+    # Phase 13: Iterative Improvement (Large Neighborhood Search)
+    # ---------------------------------------------------------
+    if unassigned_routes:
+        log.info(f"\n--- Phase 13: Iterative Improvement started ({len(unassigned_routes)} orphans) ---")
+        # Attempt to inject orphans into existing routes without breaking constraints
+        physical_schedule = run_iterative_improvement(
+            physical_schedule, 
+            unassigned_routes, 
+            processed_df,
+            iterations=3 # Number of global re-optimization loops
+        )
+
+    # ---------------------------------------------------------
+    # Final Export: Human-Readable operational schedule
+    # ---------------------------------------------------------
+    log.info("\n--- Final Step: Exporting Operational Schedule ---")
+    export_schedule_to_csv(physical_schedule, processed_df)
+    
+    log.info("\n--- FINAL DISPATCH PREVIEW ---")
+    preview_count = 0
+    for tail, route in physical_schedule.items():
+        log.info(f"Aircraft [ {tail} ] assigned to route: {' -> '.join(route)}")
+        preview_count += 1
+        if preview_count >= 5: break
         
     log.info("\n--- Pipeline Execution Finished Successfully ---")
 
