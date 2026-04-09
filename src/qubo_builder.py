@@ -3,6 +3,12 @@ import dimod
 import networkx as nx
 import neal
 from logger import log
+import neal
+import dimod
+try:
+    import greedy
+except ImportError:
+    raise ImportError("Please install the greedy sampler: pip install dwave-greedy")
 
 def build_cluster_bqm(cluster_graph: nx.DiGraph):
     """
@@ -64,22 +70,26 @@ def build_cluster_bqm(cluster_graph: nx.DiGraph):
 
 def solve_bqm(bqm: dimod.BinaryQuadraticModel, num_reads=100):
     """
-    Solves the BQM using Neal's Simulated Annealing.
+    Solves the BQM using a Composite Approach: 
+    Simulated Annealing (Global) -> Steepest Descent (Local Polish).
     """
-    sampler = neal.SimulatedAnnealingSampler()
-    # num_reads is how many times we run the annealing process (like epochs)
-    sampleset = sampler.sample(bqm, num_reads=num_reads)
+    # 1. Global Search: Find the deepest valleys
+    sa_sampler = neal.SimulatedAnnealingSampler()
+    sa_sampleset = sa_sampler.sample(bqm, num_reads=num_reads)
     
-    # Get the best solution found
-    best_sample = sampleset.first.sample
-    energy = sampleset.first.energy
+    # 2. Local Polish: Walk to the absolute bottom of those valleys
+    greedy_sampler = greedy.SteepestDescentSampler()
+    # We feed the SA results in as the 'initial_states' for the greedy sampler
+    final_sampleset = greedy_sampler.sample(bqm, initial_states=sa_sampleset)
     
-    # Extract only the selected connections (where variable == 1)
-    # Ignore dummy variables for the final route extraction
+    # Extract the absolute best result
+    best_sample = final_sampleset.first.sample
+    energy = final_sampleset.first.energy
+    
+    # Extract only the selected connections
     selected_edges = []
     for var, value in best_sample.items():
         if value == 1.0 and var.startswith("x_"):
-            # var looks like "x_F1_F2", split to get [F1, F2]
             parts = var.split('_')
             u, v = parts[1] + "_" + parts[2], parts[3] + "_" + parts[4]
             selected_edges.append((u, v))
