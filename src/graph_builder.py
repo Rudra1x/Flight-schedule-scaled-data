@@ -3,9 +3,10 @@ import pandas as pd
 from datetime import timedelta
 import config
 import networkx as nx
+from logger import log
 
 def generate_feasible_edges(df: pd.DataFrame) -> pd.DataFrame:
-    print("Executing Feasibility Filtering...")
+    log.info("Executing Feasibility Filtering...")
     min_tat = timedelta(minutes=config.MIN_TAT_MINUTES)
     max_wait = timedelta(minutes=config.MAX_WAIT_MINUTES)
     
@@ -35,7 +36,7 @@ def generate_feasible_edges(df: pd.DataFrame) -> pd.DataFrame:
                 })
 
     edges_df = pd.DataFrame(feasible_edges)
-    print(f"Reduced theoretical combinations to {len(edges_df)} feasible connections.")
+    log.info(f"Reduced theoretical combinations to {len(edges_df)} feasible connections.")
     return edges_df
 
 
@@ -45,7 +46,7 @@ def build_directed_graph(nodes_df: pd.DataFrame, edges_df: pd.DataFrame) -> nx.D
     Nodes: Flights
     Edges: Valid turnarounds with cost weights
     """
-    print("Constructing NetworkX Directed Graph...")
+    log.info("Constructing NetworkX Directed Graph...")
     G = nx.DiGraph()
     
     # 1. Add Nodes (Flights) along with their metadata
@@ -73,5 +74,5 @@ def build_directed_graph(nodes_df: pd.DataFrame, edges_df: pd.DataFrame) -> nx.D
             airport=row['Connection_Airport']
         )
         
-    print(f"Graph built successfully: {G.number_of_nodes()} Nodes, {G.number_of_edges()} Edges.")
+    log.info(f"Graph built successfully: {G.number_of_nodes()} Nodes, {G.number_of_edges()} Edges.")
     return G

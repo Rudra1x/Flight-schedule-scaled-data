@@ -2,9 +2,9 @@
 import pandas as pd
 from datetime import timedelta
 import config
-
+from logger import log
 def load_and_clean_data(filepath: str) -> pd.DataFrame:
-    print(f"Loading data from: {filepath}")
+    log.info(f"Loading data from: {filepath}")
     df = pd.read_csv(filepath)
     
     # Drop unwanted columns like the disruption column
@@ -15,7 +15,7 @@ def load_and_clean_data(filepath: str) -> pd.DataFrame:
     return df
 
 def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
-    print("Engineering datetime features and unique Flight IDs...")
+    log.info("Engineering datetime features and unique Flight IDs...")
     
     # Create proper datetime objects
     df['Departure Datetime'] = pd.to_datetime(df['Flight Date'] + ' ' + df['Start Time'])
