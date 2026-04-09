@@ -7,6 +7,7 @@ from logger import log  # Import our new logger
 from data_processor import load_and_clean_data, engineer_features
 from graph_builder import generate_feasible_edges, build_directed_graph
 from decomposition import create_time_windows, partition_with_louvain
+from qubo_builder import build_cluster_bqm, solve_bqm
 
 def main():
     log.info("--- Starting Tail Assignment Pipeline ---")
@@ -52,6 +53,53 @@ def main():
         
     log.info(f"Phase 3 Complete. Saved {len(all_qubo_clusters)} total QUBO-ready clusters.")
     log.info("--- Pipeline Execution Finished Successfully ---")
+
+# Phase 4: Sub-QUBO Optimization (Quantum-Inspired Annealing)
+    log.info("\n--- Phase 4: Sub-QUBO Optimization started ---")
+    
+    # FIX: Load the clusters from disk instead of relying on memory
+    clusters_path = os.path.join(config.OUTPUT_DIR, "qubo_clusters.gpickle")
+    if not os.path.exists(clusters_path):
+        log.error(f"Could not find {clusters_path}. Please ensure Phase 3 completed.")
+        return
+        
+    with open(clusters_path, 'rb') as f:
+        all_qubo_clusters = pickle.load(f)
+        
+    log.info(f"Loaded {len(all_qubo_clusters)} clusters from disk.")
+    
+    optimized_sub_routes = []
+    
+    for cluster in all_qubo_clusters:
+        cluster_id = cluster['cluster_id']
+        window_id = cluster['window_id']
+        sub_graph = cluster['graph']
+        
+        # Skip trivial clusters (e.g., just 1 isolated flight)
+        if sub_graph.number_of_nodes() < 2:
+            log.info(f"Window {window_id} | Cluster {cluster_id}: Skipped (Too small)")
+            continue
+            
+        # 1. Build the QUBO
+        bqm, penalty = build_cluster_bqm(sub_graph)
+        
+        # 2. Solve the QUBO using Simulated Annealing
+        selected_edges, energy = solve_bqm(bqm, num_reads=100)
+        
+        optimized_sub_routes.extend(selected_edges)
+        
+        log.info(f"Window {window_id} | Cluster {cluster_id}: "
+                 f"Solved {len(bqm.variables)} vars. "
+                 f"Selected {len(selected_edges)} optimal connections. "
+                 f"(Energy: {energy:.2f})")
+                 
+    # Save the optimized route fragments
+    routes_path = os.path.join(config.OUTPUT_DIR, "optimized_sub_routes.pkl")
+    with open(routes_path, 'wb') as f:
+        pickle.dump(optimized_sub_routes, f)
+        
+    log.info(f"\nPhase 4 Complete. Total optimal connections found: {len(optimized_sub_routes)}")
+    log.info(f"Sub-routes saved to {routes_path}")    
 
 if __name__ == "__main__":
     main()
