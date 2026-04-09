@@ -1,0 +1,23 @@
+2026-04-09 17:29:14,863 - INFO - main - --- Starting Tail Assignment Pipeline ---
+2026-04-09 17:29:14,863 - INFO - main - Phase 1: Data Engineering started.
+2026-04-09 17:29:14,863 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-09 17:29:14,872 - INFO - data_processor - Engineering datetime features and unique Flight IDs...
+2026-04-09 17:29:14,882 - INFO - main - Total Scheduled Flights: 2120
+2026-04-09 17:29:14,882 - INFO - main - Total Unique Aircraft Needed (Theoretical Max): 350
+2026-04-09 17:29:14,883 - INFO - graph_builder - Executing Feasibility Filtering...
+2026-04-09 17:29:20,401 - INFO - graph_builder - Reduced theoretical combinations to 72619 feasible connections.
+2026-04-09 17:29:20,410 - INFO - main - Phase 1 Complete. Generated 72619 feasible edges.
+2026-04-09 17:29:20,410 - INFO - main - Phase 2: Graph Construction started.
+2026-04-09 17:29:20,410 - INFO - graph_builder - Constructing NetworkX Directed Graph...
+2026-04-09 17:29:23,922 - INFO - graph_builder - Graph built successfully: 2120 Nodes, 72619 Edges.
+2026-04-09 17:29:23,972 - INFO - main - Phase 2 Complete. Graph saved to D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\flight_network.gpickle
+2026-04-09 17:29:23,973 - INFO - main - Phase 3: Decomposition Phase started.
+2026-04-09 17:29:23,973 - INFO - decomposition - Slicing graph into 6.0-hour windows with 1.5-hour overlaps...
+2026-04-09 17:29:24,151 - INFO - decomposition - Created 5 overlapping time windows.
+2026-04-09 17:29:24,324 - INFO - main - Window 1 (04:00 to 10:00): Split into 14 clusters. Sizes: [47, 51, 58, 75, 51, 41, 72, 66, 62, 57, 54, 51, 49, 43]
+2026-04-09 17:29:24,640 - INFO - main - Window 2 (08:30 to 14:30): Split into 14 clusters. Sizes: [65, 65, 80, 87, 82, 74, 66, 67, 77, 63, 44, 68, 64, 67]
+2026-04-09 17:29:24,965 - INFO - main - Window 3 (13:00 to 19:00): Split into 14 clusters. Sizes: [62, 50, 67, 92, 58, 77, 85, 56, 54, 68, 69, 69, 49, 58]
+2026-04-09 17:29:25,084 - INFO - main - Window 4 (17:30 to 23:30): Split into 14 clusters. Sizes: [44, 49, 40, 50, 40, 46, 45, 51, 58, 46, 42, 52, 34, 36]
+2026-04-09 17:29:25,090 - INFO - main - Window 5 (22:00 to 04:00): Split into 144 clusters. Sizes: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+2026-04-09 17:29:25,115 - INFO - main - Phase 3 Complete. Saved 200 total QUBO-ready clusters.
+2026-04-09 17:29:25,115 - INFO - main - --- Pipeline Execution Finished Successfully ---

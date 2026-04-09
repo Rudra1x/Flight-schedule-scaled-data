@@ -1,0 +1,263 @@
+2026-04-09 19:03:02,323 - INFO - main - --- Starting Tail Assignment Pipeline ---
+2026-04-09 19:03:02,323 - INFO - main - Phase 1: Data Engineering started.
+2026-04-09 19:03:02,323 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-09 19:03:02,342 - INFO - data_processor - Engineering datetime features and unique Flight IDs...
+2026-04-09 19:03:02,355 - INFO - main - Total Scheduled Flights: 2120
+2026-04-09 19:03:02,357 - INFO - main - Total Unique Aircraft Needed (Theoretical Max): 350
+2026-04-09 19:03:02,357 - INFO - graph_builder - Executing Feasibility Filtering...
+2026-04-09 19:03:08,533 - INFO - graph_builder - Reduced theoretical combinations to 72619 feasible connections.
+2026-04-09 19:03:08,541 - INFO - main - Phase 1 Complete. Generated 72619 feasible edges.
+2026-04-09 19:03:08,541 - INFO - main - 
+Phase 2: Graph Construction started.
+2026-04-09 19:03:08,541 - INFO - graph_builder - Constructing NetworkX Directed Graph...
+2026-04-09 19:03:12,152 - INFO - graph_builder - Graph built successfully: 2120 Nodes, 72619 Edges.
+2026-04-09 19:03:12,201 - INFO - main - Phase 2 Complete. Graph saved to D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\flight_network.gpickle
+2026-04-09 19:03:12,201 - INFO - main - 
+Phase 3: Decomposition Phase started.
+2026-04-09 19:03:12,201 - INFO - decomposition - Slicing graph into 6.0-hour windows with 1.5-hour overlaps...
+2026-04-09 19:03:12,386 - INFO - decomposition - Created 5 overlapping time windows.
+2026-04-09 19:03:12,564 - INFO - main - Window 1 (04:00 to 10:00): Split into 14 clusters. Sizes: [66, 62, 41, 51, 47, 51, 54, 72, 49, 58, 75, 57, 43, 51]
+2026-04-09 19:03:12,888 - INFO - main - Window 2 (08:30 to 14:30): Split into 14 clusters. Sizes: [87, 67, 82, 64, 80, 74, 65, 44, 67, 63, 66, 65, 77, 68]
+2026-04-09 19:03:13,173 - INFO - main - Window 3 (13:00 to 19:00): Split into 14 clusters. Sizes: [85, 77, 69, 54, 62, 50, 92, 58, 69, 49, 68, 58, 67, 56]
+2026-04-09 19:03:13,344 - INFO - main - Window 4 (17:30 to 23:30): Split into 14 clusters. Sizes: [44, 50, 58, 46, 40, 40, 51, 34, 52, 42, 45, 49, 36, 46]
+2026-04-09 19:03:13,351 - INFO - main - Window 5 (22:00 to 04:00): Split into 144 clusters. Sizes: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+2026-04-09 19:03:13,374 - INFO - main - Phase 3 Complete. Saved 200 total QUBO-ready clusters.
+2026-04-09 19:03:13,374 - INFO - main - 
+--- Phase 4: Sub-QUBO Optimization started ---
+2026-04-09 19:03:13,423 - INFO - main - Loaded 200 clusters from disk.
+2026-04-09 19:03:15,600 - INFO - main - Window 1 | Cluster 6: Solved 868 vars. Selected 32 optimal connections. (Energy: 3156.00)
+2026-04-09 19:03:17,591 - INFO - main - Window 1 | Cluster 5: Solved 822 vars. Selected 30 optimal connections. (Energy: 3429.00)
+2026-04-09 19:03:18,277 - INFO - main - Window 1 | Cluster 1: Solved 360 vars. Selected 20 optimal connections. (Energy: 1955.50)
+2026-04-09 19:03:19,389 - INFO - main - Window 1 | Cluster 12: Solved 520 vars. Selected 24 optimal connections. (Energy: 2716.00)
+2026-04-09 19:03:20,364 - INFO - main - Window 1 | Cluster 7: Solved 464 vars. Selected 22 optimal connections. (Energy: 2854.00)
+2026-04-09 19:03:21,525 - INFO - main - Window 1 | Cluster 4: Solved 538 vars. Selected 25 optimal connections. (Energy: 2279.00)
+2026-04-09 19:03:22,815 - INFO - main - Window 1 | Cluster 8: Solved 592 vars. Selected 26 optimal connections. (Energy: 2663.00)
+2026-04-09 19:03:25,471 - INFO - main - Window 1 | Cluster 9: Solved 1009 vars. Selected 35 optimal connections. (Energy: 3364.00)
+2026-04-09 19:03:26,473 - INFO - main - Window 1 | Cluster 2: Solved 483 vars. Selected 23 optimal connections. (Energy: 2867.00)
+2026-04-09 19:03:28,147 - INFO - main - Window 1 | Cluster 3: Solved 714 vars. Selected 28 optimal connections. (Energy: 3125.00)
+2026-04-09 19:03:31,134 - INFO - main - Window 1 | Cluster 10: Solved 1104 vars. Selected 36 optimal connections. (Energy: 3761.00)
+2026-04-09 19:03:32,591 - INFO - main - Window 1 | Cluster 13: Solved 647 vars. Selected 27 optimal connections. (Energy: 3368.00)
+2026-04-09 19:03:33,396 - INFO - main - Window 1 | Cluster 11: Solved 397 vars. Selected 20 optimal connections. (Energy: 2353.00)
+2026-04-09 19:03:34,587 - INFO - main - Window 1 | Cluster 0: Solved 560 vars. Selected 24 optimal connections. (Energy: 3107.00)
+2026-04-09 19:03:39,422 - INFO - main - Window 2 | Cluster 6: Solved 1637 vars. Selected 43 optimal connections. (Energy: 5410.00)
+2026-04-09 19:03:41,974 - INFO - main - Window 2 | Cluster 11: Solved 991 vars. Selected 32 optimal connections. (Energy: 5238.50)
+2026-04-09 19:03:46,162 - INFO - main - Window 2 | Cluster 2: Solved 1461 vars. Selected 41 optimal connections. (Energy: 4954.00)
+2026-04-09 19:03:48,379 - INFO - main - Window 2 | Cluster 7: Solved 889 vars. Selected 30 optimal connections. (Energy: 5551.00)
+2026-04-09 19:03:52,219 - INFO - main - Window 2 | Cluster 4: Solved 1362 vars. Selected 39 optimal connections. (Energy: 5881.00)
+2026-04-09 19:03:55,447 - INFO - main - Window 2 | Cluster 3: Solved 1178 vars. Selected 34 optimal connections. (Energy: 6781.00)
+2026-04-09 19:03:57,821 - INFO - main - Window 2 | Cluster 5: Solved 953 vars. Selected 32 optimal connections. (Energy: 4611.00)
+2026-04-09 19:03:58,772 - INFO - main - Window 2 | Cluster 1: Solved 479 vars. Selected 21 optimal connections. (Energy: 4205.00)
+2026-04-09 19:04:01,410 - INFO - main - Window 2 | Cluster 8: Solved 1018 vars. Selected 32 optimal connections. (Energy: 5815.50)
+2026-04-09 19:04:03,581 - INFO - main - Window 2 | Cluster 9: Solved 877 vars. Selected 31 optimal connections. (Energy: 4216.00)
+2026-04-09 19:04:06,126 - INFO - main - Window 2 | Cluster 13: Solved 987 vars. Selected 33 optimal connections. (Energy: 4595.00)
+2026-04-09 19:04:08,622 - INFO - main - Window 2 | Cluster 10: Solved 990 vars. Selected 32 optimal connections. (Energy: 4790.00)
+2026-04-09 19:04:12,229 - INFO - main - Window 2 | Cluster 12: Solved 1293 vars. Selected 38 optimal connections. (Energy: 5167.00)
+2026-04-09 19:04:14,780 - INFO - main - Window 2 | Cluster 0: Solved 987 vars. Selected 33 optimal connections. (Energy: 4846.00)
+2026-04-09 19:04:19,292 - INFO - main - Window 3 | Cluster 7: Solved 1544 vars. Selected 42 optimal connections. (Energy: 5382.00)
+2026-04-09 19:04:22,845 - INFO - main - Window 3 | Cluster 4: Solved 1274 vars. Selected 37 optimal connections. (Energy: 5765.00)
+2026-04-09 19:04:25,511 - INFO - main - Window 3 | Cluster 0: Solved 1019 vars. Selected 34 optimal connections. (Energy: 4438.50)
+2026-04-09 19:04:27,074 - INFO - main - Window 3 | Cluster 5: Solved 674 vars. Selected 26 optimal connections. (Energy: 4030.00)
+2026-04-09 19:04:29,033 - INFO - main - Window 3 | Cluster 6: Solved 820 vars. Selected 28 optimal connections. (Energy: 5955.00)
+2026-04-09 19:04:30,209 - INFO - main - Window 3 | Cluster 2: Solved 543 vars. Selected 22 optimal connections. (Energy: 5147.00)
+2026-04-09 19:04:35,448 - INFO - main - Window 3 | Cluster 3: Solved 1741 vars. Selected 45 optimal connections. (Energy: 5985.00)
+2026-04-09 19:04:37,245 - INFO - main - Window 3 | Cluster 11: Solved 756 vars. Selected 28 optimal connections. (Energy: 4891.00)
+2026-04-09 19:04:39,984 - INFO - main - Window 3 | Cluster 13: Solved 1052 vars. Selected 34 optimal connections. (Energy: 4823.00)
+2026-04-09 19:04:41,081 - INFO - main - Window 3 | Cluster 9: Solved 521 vars. Selected 24 optimal connections. (Energy: 3178.50)
+2026-04-09 19:04:43,722 - INFO - main - Window 3 | Cluster 8: Solved 1015 vars. Selected 34 optimal connections. (Energy: 4428.00)
+2026-04-09 19:04:45,533 - INFO - main - Window 3 | Cluster 12: Solved 759 vars. Selected 29 optimal connections. (Energy: 3925.00)
+2026-04-09 19:04:48,062 - INFO - main - Window 3 | Cluster 1: Solved 978 vars. Selected 33 optimal connections. (Energy: 4748.50)
+2026-04-09 19:04:49,631 - INFO - main - Window 3 | Cluster 10: Solved 683 vars. Selected 27 optimal connections. (Energy: 3930.00)
+2026-04-09 19:04:50,374 - INFO - main - Window 4 | Cluster 11: Solved 386 vars. Selected 22 optimal connections. (Energy: 1621.00)
+2026-04-09 19:04:51,506 - INFO - main - Window 4 | Cluster 9: Solved 533 vars. Selected 23 optimal connections. (Energy: 3363.00)
+2026-04-09 19:04:52,844 - INFO - main - Window 4 | Cluster 2: Solved 594 vars. Selected 26 optimal connections. (Energy: 4261.00)
+2026-04-09 19:04:53,704 - INFO - main - Window 4 | Cluster 5: Solved 429 vars. Selected 21 optimal connections. (Energy: 2815.00)
+2026-04-09 19:04:54,367 - INFO - main - Window 4 | Cluster 3: Solved 342 vars. Selected 19 optimal connections. (Energy: 2347.00)
+2026-04-09 19:04:54,972 - INFO - main - Window 4 | Cluster 4: Solved 320 vars. Selected 19 optimal connections. (Energy: 2133.00)
+2026-04-09 19:04:56,004 - INFO - main - Window 4 | Cluster 7: Solved 491 vars. Selected 24 optimal connections. (Energy: 2410.50)
+2026-04-09 19:04:56,460 - INFO - main - Window 4 | Cluster 8: Solved 251 vars. Selected 15 optimal connections. (Energy: 2381.00)
+2026-04-09 19:04:57,549 - INFO - main - Window 4 | Cluster 13: Solved 517 vars. Selected 26 optimal connections. (Energy: 1902.00)
+2026-04-09 19:04:58,279 - INFO - main - Window 4 | Cluster 1: Solved 373 vars. Selected 20 optimal connections. (Energy: 2024.00)
+2026-04-09 19:04:59,034 - INFO - main - Window 4 | Cluster 12: Solved 381 vars. Selected 19 optimal connections. (Energy: 3478.00)
+2026-04-09 19:05:00,106 - INFO - main - Window 4 | Cluster 6: Solved 493 vars. Selected 21 optimal connections. (Energy: 4239.00)
+2026-04-09 19:05:00,583 - INFO - main - Window 4 | Cluster 10: Solved 257 vars. Selected 14 optimal connections. (Energy: 3967.00)
+2026-04-09 19:05:01,411 - INFO - main - Window 4 | Cluster 0: Solved 418 vars. Selected 23 optimal connections. (Energy: 1865.00)
+2026-04-09 19:05:01,411 - INFO - main - Window 5 | Cluster 0: Skipped (Too small)
+2026-04-09 19:05:01,411 - INFO - main - Window 5 | Cluster 1: Skipped (Too small)
+2026-04-09 19:05:01,411 - INFO - main - Window 5 | Cluster 2: Skipped (Too small)
+2026-04-09 19:05:01,412 - INFO - main - Window 5 | Cluster 3: Skipped (Too small)
+2026-04-09 19:05:01,412 - INFO - main - Window 5 | Cluster 4: Skipped (Too small)
+2026-04-09 19:05:01,412 - INFO - main - Window 5 | Cluster 5: Skipped (Too small)
+2026-04-09 19:05:01,412 - INFO - main - Window 5 | Cluster 6: Skipped (Too small)
+2026-04-09 19:05:01,412 - INFO - main - Window 5 | Cluster 7: Skipped (Too small)
+2026-04-09 19:05:01,412 - INFO - main - Window 5 | Cluster 8: Skipped (Too small)
+2026-04-09 19:05:01,412 - INFO - main - Window 5 | Cluster 9: Skipped (Too small)
+2026-04-09 19:05:01,413 - INFO - main - Window 5 | Cluster 10: Skipped (Too small)
+2026-04-09 19:05:01,413 - INFO - main - Window 5 | Cluster 11: Skipped (Too small)
+2026-04-09 19:05:01,413 - INFO - main - Window 5 | Cluster 12: Skipped (Too small)
+2026-04-09 19:05:01,413 - INFO - main - Window 5 | Cluster 13: Skipped (Too small)
+2026-04-09 19:05:01,413 - INFO - main - Window 5 | Cluster 14: Skipped (Too small)
+2026-04-09 19:05:01,413 - INFO - main - Window 5 | Cluster 15: Skipped (Too small)
+2026-04-09 19:05:01,413 - INFO - main - Window 5 | Cluster 16: Skipped (Too small)
+2026-04-09 19:05:01,413 - INFO - main - Window 5 | Cluster 17: Skipped (Too small)
+2026-04-09 19:05:01,414 - INFO - main - Window 5 | Cluster 18: Skipped (Too small)
+2026-04-09 19:05:01,414 - INFO - main - Window 5 | Cluster 19: Skipped (Too small)
+2026-04-09 19:05:01,414 - INFO - main - Window 5 | Cluster 20: Skipped (Too small)
+2026-04-09 19:05:01,414 - INFO - main - Window 5 | Cluster 21: Skipped (Too small)
+2026-04-09 19:05:01,414 - INFO - main - Window 5 | Cluster 22: Skipped (Too small)
+2026-04-09 19:05:01,414 - INFO - main - Window 5 | Cluster 23: Skipped (Too small)
+2026-04-09 19:05:01,414 - INFO - main - Window 5 | Cluster 24: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 25: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 26: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 27: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 28: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 29: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 30: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 31: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 32: Skipped (Too small)
+2026-04-09 19:05:01,415 - INFO - main - Window 5 | Cluster 33: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 34: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 35: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 36: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 37: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 38: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 39: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 40: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 41: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 42: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 43: Skipped (Too small)
+2026-04-09 19:05:01,416 - INFO - main - Window 5 | Cluster 44: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 45: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 46: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 47: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 48: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 49: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 50: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 51: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 52: Skipped (Too small)
+2026-04-09 19:05:01,418 - INFO - main - Window 5 | Cluster 53: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 54: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 55: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 56: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 57: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 58: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 59: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 60: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 61: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 62: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 63: Skipped (Too small)
+2026-04-09 19:05:01,419 - INFO - main - Window 5 | Cluster 64: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 65: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 66: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 67: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 68: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 69: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 70: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 71: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 72: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 73: Skipped (Too small)
+2026-04-09 19:05:01,420 - INFO - main - Window 5 | Cluster 74: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 75: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 76: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 77: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 78: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 79: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 80: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 81: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 82: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 83: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 84: Skipped (Too small)
+2026-04-09 19:05:01,421 - INFO - main - Window 5 | Cluster 85: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 86: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 87: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 88: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 89: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 90: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 91: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 92: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 93: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 94: Skipped (Too small)
+2026-04-09 19:05:01,422 - INFO - main - Window 5 | Cluster 95: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 96: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 97: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 98: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 99: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 100: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 101: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 102: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 103: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 104: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 105: Skipped (Too small)
+2026-04-09 19:05:01,423 - INFO - main - Window 5 | Cluster 106: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 107: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 108: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 109: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 110: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 111: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 112: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 113: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 114: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 115: Skipped (Too small)
+2026-04-09 19:05:01,424 - INFO - main - Window 5 | Cluster 116: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 117: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 118: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 119: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 120: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 121: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 122: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 123: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 124: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 125: Skipped (Too small)
+2026-04-09 19:05:01,425 - INFO - main - Window 5 | Cluster 126: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 127: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 128: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 129: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 130: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 131: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 132: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 133: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 134: Skipped (Too small)
+2026-04-09 19:05:01,426 - INFO - main - Window 5 | Cluster 135: Skipped (Too small)
+2026-04-09 19:05:01,427 - INFO - main - Window 5 | Cluster 136: Skipped (Too small)
+2026-04-09 19:05:01,427 - INFO - main - Window 5 | Cluster 137: Skipped (Too small)
+2026-04-09 19:05:01,427 - INFO - main - Window 5 | Cluster 138: Skipped (Too small)
+2026-04-09 19:05:01,427 - INFO - main - Window 5 | Cluster 139: Skipped (Too small)
+2026-04-09 19:05:01,427 - INFO - main - Window 5 | Cluster 140: Skipped (Too small)
+2026-04-09 19:05:01,427 - INFO - main - Window 5 | Cluster 141: Skipped (Too small)
+2026-04-09 19:05:01,427 - INFO - main - Window 5 | Cluster 142: Skipped (Too small)
+2026-04-09 19:05:01,428 - INFO - main - Window 5 | Cluster 143: Skipped (Too small)
+2026-04-09 19:05:01,429 - INFO - main - Phase 4 Complete. Total optimal connections found: 1578
+2026-04-09 19:05:01,429 - INFO - main - Sub-routes saved to D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\optimized_sub_routes.pkl
+2026-04-09 19:05:01,429 - INFO - main - 
+--- Phase 5: Route Stitching & Global Repair started ---
+2026-04-09 19:05:01,429 - INFO - route_stitcher - Starting Tail Path Construction and Global Repair...
+2026-04-09 19:05:01,435 - INFO - route_stitcher - Repair Complete. Resolved 30 conflicting assignments.
+2026-04-09 19:05:01,445 - INFO - route_stitcher - Extracted 561 continuous candidate tail routes.
+2026-04-09 19:05:01,446 - INFO - main - Phase 5 Complete. Generated 561 flyable aircraft schedules.
+2026-04-09 19:05:01,446 - INFO - main - 
+--- Sample Optimized Aircraft Routes ---
+2026-04-09 19:05:01,446 - INFO - main - Route 1: F1034_2034 -> F1596_2596 -> F176_1176
+2026-04-09 19:05:01,446 - INFO - main - Route 2: F1108_2108 -> F1200_2200 -> F853_1853 -> F328_1328
+2026-04-09 19:05:01,446 - INFO - main - Route 3: F1199_2199 -> F175_1175 -> F1930_2930 -> F1981_2981 -> F2046_3046
+2026-04-09 19:05:01,446 - INFO - main - Route 4: F1205_2205 -> F133_1133 -> F1744_2744 -> F129_1129
+2026-04-09 19:05:01,446 - INFO - main - Route 5: F1299_2299 -> F1824_2824 -> F1778_2778 -> F658_1658 -> F659_1659
+2026-04-09 19:05:01,446 - INFO - main - 
+--- Phase 11: Final Tail Assignment started ---
+2026-04-09 19:05:01,446 - INFO - tail_assigner - Starting Final Tail Assignment Phase...
+2026-04-09 19:05:01,446 - INFO - tail_assigner - Running Fragment Combiner to condense routes...
+2026-04-09 19:05:01,981 - INFO - tail_assigner - Condensed 561 fragments into 470 full-day routes.
+2026-04-09 19:05:01,982 - INFO - tail_assigner - Fleet available: 350 physical aircraft.
+2026-04-09 19:05:01,982 - WARNING - tail_assigner - Shortage! 470 routes but only 350 planes.
+2026-04-09 19:05:02,186 - INFO - tail_assigner - Running Linear Sum Assignment solver...
+2026-04-09 19:05:02,189 - WARNING - tail_assigner - 120 routes could not be assigned to a physical tail.
+2026-04-09 19:05:02,189 - INFO - tail_assigner - Successfully assigned 350 physical aircraft to daily routes.
+2026-04-09 19:05:02,191 - INFO - main - 
+--- FINAL DISPATCH SCHEDULE ---
+2026-04-09 19:05:02,191 - INFO - main - Aircraft [ VT000X ] assigned to route: F219_1219 -> F792_1792 -> F2008_3008 -> F1082_2082 -> F404_1404
+2026-04-09 19:05:02,191 - INFO - main - Aircraft [ VT001X ] assigned to route: F1304_2304 -> F1983_2983 -> F69_1069 -> F416_1416 -> F2072_3072
+2026-04-09 19:05:02,191 - INFO - main - Aircraft [ VT002X ] assigned to route: F1539_2539 -> F1471_2471 -> F1302_2302 -> F1875_2875 -> F875_1875
+2026-04-09 19:05:02,191 - INFO - main - Aircraft [ VT003X ] assigned to route: F399_1399 -> F1725_2725 -> F2063_3063 -> F837_1837
+2026-04-09 19:05:02,191 - INFO - main - Aircraft [ VT004X ] assigned to route: F1799_2799 -> F565_1565 -> F986_1986 -> F1931_2931
+2026-04-09 19:05:02,191 - INFO - exporter - Translating math variables to operational schedule format...
+2026-04-09 19:05:03,036 - INFO - exporter - SUCCESS: Human-readable operational schedule saved to: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\Final_Operational_Schedule.csv
+2026-04-09 19:05:03,036 - INFO - main - 
+--- Pipeline Execution Finished Successfully ---
