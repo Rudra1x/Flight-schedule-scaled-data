@@ -1,0 +1,31 @@
+2026-04-13 21:33:43,313 - INFO - main - ============================================================
+2026-04-13 21:33:43,313 - INFO - main -   PURE QUANTUM Tail Assignment Pipeline
+2026-04-13 21:33:43,313 - INFO - main - ============================================================
+2026-04-13 21:33:43,314 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-13 21:33:43,323 - INFO - data_processor - Required column check passed.
+2026-04-13 21:33:43,325 - INFO - data_processor - Null value check passed.
+2026-04-13 21:33:43,326 - INFO - data_processor - Engineering datetime features, unique flight IDs, and aircraft type...
+2026-04-13 21:33:43,339 - INFO - data_processor - Total flights loaded: 2120
+2026-04-13 21:33:43,339 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-13 21:33:43,340 - INFO - data_processor -   WIDE: 372 flights
+2026-04-13 21:33:43,340 - INFO - data_processor - Fleet: 350 unique tails | Airports: 14 | Date: 2025-03-01
+2026-04-13 21:33:43,341 - INFO - graph_builder - Executing Feasibility Filtering (vectorized)...
+2026-04-13 21:33:43,448 - INFO - graph_builder - Feasibility filter complete: 82,124 feasible edges (from 2120 flights, 4,494,400 theoretical combinations)
+2026-04-13 21:33:43,460 - INFO - graph_builder - Chain-starters (no incoming edge): 339 | Chain-enders (no outgoing edge): 208
+2026-04-13 21:33:43,461 - INFO - graph_builder - Theoretical minimum LNS orphan chains: max(0, chain-starters - fleet_size) = max(0, 339 - 350) = 0
+2026-04-13 21:33:43,465 - INFO - graph_builder - Constructing NetworkX Directed Graph...
+2026-04-13 21:33:47,645 - INFO - graph_builder - Graph built: 2,120 nodes | 82,124 edges
+2026-04-13 21:33:47,648 - INFO - decomposition - Slicing graph into 6.0-hour windows with 1.5-hour overlaps...
+2026-04-13 21:33:47,800 - INFO - decomposition - Created 5 overlapping time windows.
+2026-04-13 21:33:47,868 - DEBUG - decomposition -   Window 1: 642 NARROW nodes, 135 WIDE nodes
+2026-04-13 21:33:48,004 - DEBUG - decomposition - Window 1: all 27 clusters are type-pure.
+2026-04-13 21:33:48,038 - DEBUG - decomposition -   Window 2: 796 NARROW nodes, 173 WIDE nodes
+2026-04-13 21:33:48,293 - DEBUG - decomposition - Window 2: all 27 clusters are type-pure.
+2026-04-13 21:33:48,325 - DEBUG - decomposition -   Window 3: 752 NARROW nodes, 162 WIDE nodes
+2026-04-13 21:33:48,535 - DEBUG - decomposition - Window 3: all 28 clusters are type-pure.
+2026-04-13 21:33:48,550 - DEBUG - decomposition -   Window 4: 524 NARROW nodes, 109 WIDE nodes
+2026-04-13 21:33:48,699 - DEBUG - decomposition - Window 4: all 27 clusters are type-pure.
+2026-04-13 21:33:48,701 - DEBUG - decomposition -   Window 5: 119 NARROW nodes, 25 WIDE nodes
+2026-04-13 21:33:48,707 - DEBUG - decomposition - Window 5: all 0 clusters are type-pure.
+2026-04-13 21:33:48,707 - INFO - main - Phase 4: PURE QUBO annealing...
+2026-04-13 21:34:59,024 - INFO - main - Phase 5: Route Stitching...

@@ -1,0 +1,117 @@
+2026-04-09 21:06:02,478 - INFO - main - --- Starting Tail Assignment Pipeline ---
+2026-04-09 21:06:02,478 - INFO - main - Phase 1: Data Engineering started.
+2026-04-09 21:06:02,478 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-09 21:06:02,522 - INFO - data_processor - Engineering datetime features and unique Flight IDs...
+2026-04-09 21:06:02,551 - INFO - main - Total Scheduled Flights: 2120
+2026-04-09 21:06:02,552 - INFO - main - Total Unique Aircraft Available in Fleet: 350
+2026-04-09 21:06:02,552 - INFO - graph_builder - Executing Feasibility Filtering...
+2026-04-09 21:06:27,351 - INFO - graph_builder - Reduced theoretical combinations to 114871 feasible connections.
+2026-04-09 21:06:27,368 - INFO - main - Phase 1 Complete. Generated 114871 feasible edges.
+2026-04-09 21:06:27,368 - INFO - main - 
+Phase 2: Graph Construction started.
+2026-04-09 21:06:27,369 - INFO - graph_builder - Constructing NetworkX Directed Graph...
+2026-04-09 21:06:41,929 - INFO - graph_builder - Graph built successfully: 2120 Nodes, 114871 Edges.
+2026-04-09 21:06:42,055 - INFO - main - Phase 2 Complete. Graph saved to D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\flight_network.gpickle
+2026-04-09 21:06:42,056 - INFO - main - 
+Phase 3: Decomposition Phase started.
+2026-04-09 21:06:42,056 - INFO - decomposition - Slicing graph into 6.0-hour windows with 1.5-hour overlaps...
+2026-04-09 21:06:42,423 - INFO - decomposition - Created 5 overlapping time windows.
+2026-04-09 21:06:42,860 - INFO - main - Window 1 (04:00 to 10:00): Split into 14 clusters. Sizes: [43, 51, 66, 51, 41, 75, 49, 62, 47, 58, 54, 51, 72, 57]
+2026-04-09 21:06:43,581 - INFO - main - Window 2 (08:30 to 14:30): Split into 14 clusters. Sizes: [82, 68, 87, 77, 80, 63, 64, 44, 67, 65, 67, 74, 65, 66]
+2026-04-09 21:06:44,298 - INFO - main - Window 3 (13:00 to 19:00): Split into 14 clusters. Sizes: [68, 54, 92, 56, 67, 85, 50, 69, 58, 62, 58, 69, 77, 49]
+2026-04-09 21:06:44,550 - INFO - main - Window 4 (17:30 to 23:30): Split into 14 clusters. Sizes: [34, 49, 44, 50, 46, 58, 46, 51, 45, 52, 42, 40, 36, 40]
+2026-04-09 21:06:44,564 - INFO - main - Window 5 (22:00 to 04:00): Split into 144 clusters. Sizes: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+2026-04-09 21:06:44,616 - INFO - main - Phase 3 Complete. Saved 200 total QUBO-ready clusters.
+2026-04-09 21:06:44,616 - INFO - main - 
+--- Phase 4: Sub-QUBO Optimization started ---
+2026-04-09 21:06:46,447 - INFO - main - Window 1 | Cluster 4: Solved 397 vars. Energy: 17059.00
+2026-04-09 21:06:48,920 - INFO - main - Window 1 | Cluster 12: Solved 538 vars. Energy: 24464.00
+2026-04-09 21:06:53,810 - INFO - main - Window 1 | Cluster 13: Solved 868 vars. Energy: 29292.00
+2026-04-09 21:06:56,434 - INFO - main - Window 1 | Cluster 6: Solved 560 vars. Energy: 24214.00
+2026-04-09 21:06:57,946 - INFO - main - Window 1 | Cluster 1: Solved 360 vars. Energy: 18376.00
+2026-04-09 21:07:04,506 - INFO - main - Window 1 | Cluster 7: Solved 1104 vars. Energy: 34361.00
+2026-04-09 21:07:06,704 - INFO - main - Window 1 | Cluster 3: Solved 483 vars. Energy: 23153.00
+2026-04-09 21:07:11,279 - INFO - main - Window 1 | Cluster 2: Solved 822 vars. Energy: 28353.00
+2026-04-09 21:07:13,354 - INFO - main - Window 1 | Cluster 0: Solved 464 vars. Energy: 21466.00
+2026-04-09 21:07:17,221 - INFO - main - Window 1 | Cluster 10: Solved 714 vars. Energy: 26267.00
+2026-04-09 21:07:20,025 - INFO - main - Window 1 | Cluster 8: Solved 592 vars. Energy: 24857.00
+2026-04-09 21:07:22,587 - INFO - main - Window 1 | Cluster 9: Solved 520 vars. Energy: 21382.00
+2026-04-09 21:07:28,390 - INFO - main - Window 1 | Cluster 11: Solved 1009 vars. Energy: 31438.00
+2026-04-09 21:07:31,690 - INFO - main - Window 1 | Cluster 5: Solved 647 vars. Energy: 27821.00
+2026-04-09 21:07:40,748 - INFO - main - Window 2 | Cluster 8: Solved 1461 vars. Energy: 48127.00
+2026-04-09 21:07:46,424 - INFO - main - Window 2 | Cluster 12: Solved 987 vars. Energy: 39832.00
+2026-04-09 21:07:56,869 - INFO - main - Window 2 | Cluster 2: Solved 1637 vars. Energy: 50041.00
+2026-04-09 21:08:04,631 - INFO - main - Window 2 | Cluster 10: Solved 1293 vars. Energy: 45130.00
+2026-04-09 21:08:13,193 - INFO - main - Window 2 | Cluster 9: Solved 1362 vars. Energy: 48721.00
+2026-04-09 21:08:17,870 - INFO - main - Window 2 | Cluster 13: Solved 877 vars. Energy: 37669.00
+2026-04-09 21:08:22,619 - INFO - main - Window 2 | Cluster 1: Solved 889 vars. Energy: 39027.00
+2026-04-09 21:08:24,695 - INFO - main - Window 2 | Cluster 0: Solved 479 vars. Energy: 26645.00
+2026-04-09 21:08:30,282 - INFO - main - Window 2 | Cluster 11: Solved 991 vars. Energy: 40916.00
+2026-04-09 21:08:36,211 - INFO - main - Window 2 | Cluster 3: Solved 990 vars. Energy: 38135.00
+2026-04-09 21:08:41,923 - INFO - main - Window 2 | Cluster 6: Solved 1018 vars. Energy: 41294.00
+2026-04-09 21:08:49,001 - INFO - main - Window 2 | Cluster 4: Solved 1178 vars. Energy: 45681.00
+2026-04-09 21:08:54,159 - INFO - main - Window 2 | Cluster 5: Solved 953 vars. Energy: 37956.00
+2026-04-09 21:08:59,605 - INFO - main - Window 2 | Cluster 7: Solved 987 vars. Energy: 38354.00
+2026-04-09 21:09:05,337 - INFO - main - Window 3 | Cluster 2: Solved 1015 vars. Energy: 39720.00
+2026-04-09 21:09:08,674 - INFO - main - Window 3 | Cluster 8: Solved 674 vars. Energy: 32137.00
+2026-04-09 21:09:20,101 - INFO - main - Window 3 | Cluster 12: Solved 1741 vars. Energy: 54975.00
+2026-04-09 21:09:23,565 - INFO - main - Window 3 | Cluster 13: Solved 683 vars. Energy: 32891.00
+2026-04-09 21:09:29,131 - INFO - main - Window 3 | Cluster 3: Solved 978 vars. Energy: 40426.00
+2026-04-09 21:09:39,152 - INFO - main - Window 3 | Cluster 1: Solved 1544 vars. Energy: 50517.00
+2026-04-09 21:09:41,765 - INFO - main - Window 3 | Cluster 11: Solved 543 vars. Energy: 31971.00
+2026-04-09 21:09:48,086 - INFO - main - Window 3 | Cluster 6: Solved 1052 vars. Energy: 39185.00
+2026-04-09 21:09:52,310 - INFO - main - Window 3 | Cluster 0: Solved 756 vars. Energy: 35776.00
+2026-04-09 21:09:56,629 - INFO - main - Window 3 | Cluster 4: Solved 820 vars. Energy: 38665.00
+2026-04-09 21:10:00,476 - INFO - main - Window 3 | Cluster 10: Solved 759 vars. Energy: 34810.00
+2026-04-09 21:10:06,119 - INFO - main - Window 3 | Cluster 9: Solved 1019 vars. Energy: 40974.00
+2026-04-09 21:10:13,538 - INFO - main - Window 3 | Cluster 5: Solved 1274 vars. Energy: 45262.00
+2026-04-09 21:10:15,801 - INFO - main - Window 3 | Cluster 7: Solved 521 vars. Energy: 28389.00
+2026-04-09 21:10:16,765 - INFO - main - Window 4 | Cluster 7: Solved 251 vars. Energy: 14197.00
+2026-04-09 21:10:18,992 - INFO - main - Window 4 | Cluster 8: Solved 493 vars. Energy: 24152.00
+2026-04-09 21:10:20,551 - INFO - main - Window 4 | Cluster 0: Solved 386 vars. Energy: 19045.00
+2026-04-09 21:10:22,952 - INFO - main - Window 4 | Cluster 6: Solved 533 vars. Energy: 22261.00
+2026-04-09 21:10:24,732 - INFO - main - Window 4 | Cluster 4: Solved 429 vars. Energy: 19438.00
+2026-04-09 21:10:27,515 - INFO - main - Window 4 | Cluster 2: Solved 594 vars. Energy: 29834.00
+2026-04-09 21:10:29,256 - INFO - main - Window 4 | Cluster 13: Solved 418 vars. Energy: 21530.00
+2026-04-09 21:10:31,453 - INFO - main - Window 4 | Cluster 1: Solved 491 vars. Energy: 20076.00
+2026-04-09 21:10:33,055 - INFO - main - Window 4 | Cluster 11: Solved 381 vars. Energy: 19018.00
+2026-04-09 21:10:35,358 - INFO - main - Window 4 | Cluster 12: Solved 517 vars. Energy: 22026.00
+2026-04-09 21:10:36,861 - INFO - main - Window 4 | Cluster 3: Solved 373 vars. Energy: 15632.00
+2026-04-09 21:10:38,146 - INFO - main - Window 4 | Cluster 9: Solved 320 vars. Energy: 18333.00
+2026-04-09 21:10:39,145 - INFO - main - Window 4 | Cluster 10: Solved 257 vars. Energy: 18030.00
+2026-04-09 21:10:40,515 - INFO - main - Window 4 | Cluster 5: Solved 342 vars. Energy: 20167.00
+2026-04-09 21:10:40,518 - INFO - main - Phase 4 Complete. Optimal connections saved to D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\optimized_sub_routes.pkl
+2026-04-09 21:10:40,518 - INFO - main - 
+--- Phase 5: Route Stitching & Global Repair started ---
+2026-04-09 21:10:40,518 - INFO - route_stitcher - Starting Tail Path Construction and Global Repair...
+2026-04-09 21:10:40,536 - INFO - route_stitcher - Repair Complete. Resolved 30 conflicting assignments.
+2026-04-09 21:10:40,558 - INFO - route_stitcher - Extracted 563 continuous candidate tail routes.
+2026-04-09 21:10:40,559 - INFO - main - Phase 5 Complete. Generated 563 flyable aircraft schedules.
+2026-04-09 21:10:40,559 - INFO - main - 
+--- Phase 11: Final Tail Assignment started ---
+2026-04-09 21:10:40,559 - INFO - tail_assigner - Starting Final Tail Assignment Phase...
+2026-04-09 21:10:40,560 - INFO - tail_assigner - Running Fragment Combiner to condense routes...
+2026-04-09 21:10:41,829 - INFO - tail_assigner - Condensed 563 fragments into 470 full-day routes.
+2026-04-09 21:10:41,830 - INFO - tail_assigner - Fleet available: 350 physical aircraft.
+2026-04-09 21:10:42,304 - INFO - tail_assigner - Running Linear Sum Assignment solver...
+2026-04-09 21:10:42,319 - WARNING - tail_assigner - 120 routes could not be assigned to a physical tail.
+2026-04-09 21:10:42,320 - INFO - tail_assigner - Successfully assigned 350 physical aircraft to daily routes.
+2026-04-09 21:10:42,320 - INFO - main - 
+--- Phase 13: Iterative Improvement started (120 orphans) ---
+2026-04-09 21:10:42,322 - INFO - iterative_optimizer - Starting Advanced LNS Loop. Iterations: 3
+2026-04-09 21:18:04,094 - INFO - iterative_optimizer - Iteration 1 complete. Remaining orphans: 120
+2026-04-09 21:25:51,592 - INFO - iterative_optimizer - Iteration 2 complete. Remaining orphans: 120
+2026-04-09 21:33:54,983 - INFO - iterative_optimizer - Iteration 3 complete. Remaining orphans: 120
+2026-04-09 21:33:54,989 - INFO - main - 
+--- Final Step: Exporting Operational Schedule ---
+2026-04-09 21:33:54,990 - INFO - exporter - Translating math variables to operational schedule format...
+2026-04-09 21:33:57,414 - INFO - exporter - SUCCESS: Human-readable operational schedule saved to: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\Final_Operational_Schedule.csv
+2026-04-09 21:33:57,416 - INFO - main - 
+--- FINAL DISPATCH PREVIEW ---
+2026-04-09 21:33:57,417 - INFO - main - Aircraft [ VT000X ] assigned to route: F219_1219 -> F820_1820 -> F321_1321 -> F433_1433 -> F4_1004 -> F5_1005
+2026-04-09 21:33:57,417 - INFO - main - Aircraft [ VT001X ] assigned to route: F1304_2304 -> F1412_2412 -> F493_1493 -> F548_1548 -> F1599_2599 -> F1600_2600
+2026-04-09 21:33:57,417 - INFO - main - Aircraft [ VT002X ] assigned to route: F1539_2539 -> F1360_2360 -> F1990_2990 -> F403_1403
+2026-04-09 21:33:57,418 - INFO - main - Aircraft [ VT003X ] assigned to route: F399_1399 -> F54_1054 -> F853_1853 -> F695_1695
+2026-04-09 21:33:57,418 - INFO - main - Aircraft [ VT004X ] assigned to route: F1953_2953 -> F450_1450 -> F8_1008 -> F1827_2827 -> F1790_2790 -> F1487_2487
+2026-04-09 21:33:57,419 - INFO - main - 
+--- Pipeline Execution Finished Successfully ---

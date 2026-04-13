@@ -1,0 +1,368 @@
+2026-04-10 09:23:34,679 - INFO - main - --- Starting Tail Assignment Pipeline ---
+2026-04-10 09:23:34,680 - INFO - main - Phase 1: Data Engineering started.
+2026-04-10 09:23:34,680 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-10 09:23:34,699 - INFO - data_processor - Engineering datetime features and unique Flight IDs...
+2026-04-10 09:23:34,708 - INFO - main - Total Scheduled Flights: 2120
+2026-04-10 09:23:34,709 - INFO - main - Total Unique Aircraft Available in Fleet: 350
+2026-04-10 09:23:34,709 - INFO - graph_builder - Executing Feasibility Filtering...
+2026-04-10 09:23:42,978 - INFO - graph_builder - Reduced theoretical combinations to 114871 feasible connections.
+2026-04-10 09:23:42,987 - INFO - main - Phase 1 Complete. Generated 114871 feasible edges.
+2026-04-10 09:23:42,987 - INFO - main - 
+Phase 2: Graph Construction started.
+2026-04-10 09:23:42,987 - INFO - graph_builder - Constructing NetworkX Directed Graph...
+2026-04-10 09:23:48,896 - INFO - graph_builder - Graph built successfully: 2120 Nodes, 114871 Edges.
+2026-04-10 09:23:48,966 - INFO - main - Phase 2 Complete. Graph saved to D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\flight_network.gpickle
+2026-04-10 09:23:48,967 - INFO - main - 
+Phase 3: Decomposition Phase started.
+2026-04-10 09:23:48,967 - INFO - decomposition - Slicing graph into 6.0-hour windows with 1.5-hour overlaps...
+2026-04-10 09:23:49,140 - INFO - decomposition - Created 5 overlapping time windows.
+2026-04-10 09:23:49,322 - INFO - main - Window 1 (04:00 to 10:00): Split into 14 clusters. Sizes: [47, 66, 51, 75, 49, 54, 62, 72, 58, 57, 41, 43, 51, 51]
+2026-04-10 09:23:49,657 - INFO - main - Window 2 (08:30 to 14:30): Split into 14 clusters. Sizes: [77, 87, 64, 63, 65, 82, 74, 80, 67, 66, 65, 68, 67, 44]
+2026-04-10 09:23:50,011 - INFO - main - Window 3 (13:00 to 19:00): Split into 14 clusters. Sizes: [58, 92, 67, 54, 58, 68, 69, 62, 77, 50, 85, 56, 69, 49]
+2026-04-10 09:23:50,123 - INFO - main - Window 4 (17:30 to 23:30): Split into 14 clusters. Sizes: [44, 46, 50, 40, 46, 42, 36, 58, 34, 51, 40, 52, 49, 45]
+2026-04-10 09:23:50,131 - INFO - main - Window 5 (22:00 to 04:00): Split into 144 clusters. Sizes: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+2026-04-10 09:23:50,155 - INFO - main - Phase 3 Complete. Saved 200 total QUBO-ready clusters.
+2026-04-10 09:23:50,156 - INFO - main - 
+--- Phase 4: Sub-QUBO Optimization started ---
+2026-04-10 09:23:51,104 - INFO - main - Window 1 | Cluster 12: Solved 464 vars. Energy: 21466.00
+2026-04-10 09:23:53,186 - INFO - main - Window 1 | Cluster 0: Solved 868 vars. Energy: 29292.00
+2026-04-10 09:23:54,360 - INFO - main - Window 1 | Cluster 5: Solved 560 vars. Energy: 24214.00
+2026-04-10 09:23:57,210 - INFO - main - Window 1 | Cluster 9: Solved 1104 vars. Energy: 34361.00
+2026-04-10 09:23:58,177 - INFO - main - Window 1 | Cluster 11: Solved 483 vars. Energy: 23153.00
+2026-04-10 09:23:59,531 - INFO - main - Window 1 | Cluster 2: Solved 592 vars. Energy: 24857.00
+2026-04-10 09:24:01,468 - INFO - main - Window 1 | Cluster 13: Solved 822 vars. Energy: 28353.00
+2026-04-10 09:24:03,987 - INFO - main - Window 1 | Cluster 8: Solved 1009 vars. Energy: 31438.00
+2026-04-10 09:24:05,598 - INFO - main - Window 1 | Cluster 6: Solved 714 vars. Energy: 26267.00
+2026-04-10 09:24:07,033 - INFO - main - Window 1 | Cluster 4: Solved 647 vars. Energy: 27821.00
+2026-04-10 09:24:07,711 - INFO - main - Window 1 | Cluster 10: Solved 360 vars. Energy: 18376.00
+2026-04-10 09:24:08,470 - INFO - main - Window 1 | Cluster 1: Solved 397 vars. Energy: 17059.00
+2026-04-10 09:24:09,565 - INFO - main - Window 1 | Cluster 3: Solved 538 vars. Energy: 24464.00
+2026-04-10 09:24:10,592 - INFO - main - Window 1 | Cluster 7: Solved 520 vars. Energy: 21382.00
+2026-04-10 09:24:13,968 - INFO - main - Window 2 | Cluster 5: Solved 1293 vars. Energy: 45130.00
+2026-04-10 09:24:18,529 - INFO - main - Window 2 | Cluster 2: Solved 1637 vars. Energy: 50041.00
+2026-04-10 09:24:20,593 - INFO - main - Window 2 | Cluster 4: Solved 889 vars. Energy: 39027.00
+2026-04-10 09:24:22,617 - INFO - main - Window 2 | Cluster 3: Solved 877 vars. Energy: 37669.00
+2026-04-10 09:24:24,969 - INFO - main - Window 2 | Cluster 8: Solved 990 vars. Energy: 38135.00
+2026-04-10 09:24:28,901 - INFO - main - Window 2 | Cluster 1: Solved 1461 vars. Energy: 48127.00
+2026-04-10 09:24:31,974 - INFO - main - Window 2 | Cluster 10: Solved 1178 vars. Energy: 45681.00
+2026-04-10 09:24:35,608 - INFO - main - Window 2 | Cluster 0: Solved 1362 vars. Energy: 48721.00
+2026-04-10 09:24:38,082 - INFO - main - Window 2 | Cluster 11: Solved 991 vars. Energy: 40916.00
+2026-04-10 09:24:40,546 - INFO - main - Window 2 | Cluster 12: Solved 987 vars. Energy: 38354.00
+2026-04-10 09:24:42,813 - INFO - main - Window 2 | Cluster 6: Solved 953 vars. Energy: 37956.00
+2026-04-10 09:24:45,281 - INFO - main - Window 2 | Cluster 13: Solved 987 vars. Energy: 39832.00
+2026-04-10 09:24:47,981 - INFO - main - Window 2 | Cluster 7: Solved 1018 vars. Energy: 41294.00
+2026-04-10 09:24:49,117 - INFO - main - Window 2 | Cluster 9: Solved 479 vars. Energy: 26645.00
+2026-04-10 09:24:50,893 - INFO - main - Window 3 | Cluster 12: Solved 756 vars. Energy: 35776.00
+2026-04-10 09:24:56,104 - INFO - main - Window 3 | Cluster 11: Solved 1741 vars. Energy: 54975.00
+2026-04-10 09:24:58,507 - INFO - main - Window 3 | Cluster 9: Solved 978 vars. Energy: 40426.00
+2026-04-10 09:25:00,072 - INFO - main - Window 3 | Cluster 13: Solved 674 vars. Energy: 32137.00
+2026-04-10 09:25:01,817 - INFO - main - Window 3 | Cluster 5: Solved 759 vars. Energy: 34810.00
+2026-04-10 09:25:04,351 - INFO - main - Window 3 | Cluster 1: Solved 1015 vars. Energy: 39720.00
+2026-04-10 09:25:06,988 - INFO - main - Window 3 | Cluster 8: Solved 1052 vars. Energy: 39185.00
+2026-04-10 09:25:08,925 - INFO - main - Window 3 | Cluster 4: Solved 820 vars. Energy: 38665.00
+2026-04-10 09:25:12,382 - INFO - main - Window 3 | Cluster 0: Solved 1274 vars. Energy: 45262.00
+2026-04-10 09:25:13,527 - INFO - main - Window 3 | Cluster 7: Solved 543 vars. Energy: 31971.00
+2026-04-10 09:25:17,819 - INFO - main - Window 3 | Cluster 6: Solved 1544 vars. Energy: 50517.00
+2026-04-10 09:25:19,306 - INFO - main - Window 3 | Cluster 2: Solved 683 vars. Energy: 32891.00
+2026-04-10 09:25:21,832 - INFO - main - Window 3 | Cluster 10: Solved 1019 vars. Energy: 40974.00
+2026-04-10 09:25:22,879 - INFO - main - Window 3 | Cluster 3: Solved 521 vars. Energy: 28389.00
+2026-04-10 09:25:23,597 - INFO - main - Window 4 | Cluster 7: Solved 386 vars. Energy: 19045.00
+2026-04-10 09:25:24,391 - INFO - main - Window 4 | Cluster 5: Solved 418 vars. Energy: 21530.00
+2026-04-10 09:25:25,461 - INFO - main - Window 4 | Cluster 3: Solved 533 vars. Energy: 22261.00
+2026-04-10 09:25:26,034 - INFO - main - Window 4 | Cluster 4: Solved 320 vars. Energy: 18333.00
+2026-04-10 09:25:26,850 - INFO - main - Window 4 | Cluster 9: Solved 429 vars. Energy: 19436.00
+2026-04-10 09:25:27,537 - INFO - main - Window 4 | Cluster 12: Solved 373 vars. Energy: 15632.00
+2026-04-10 09:25:27,988 - INFO - main - Window 4 | Cluster 6: Solved 257 vars. Energy: 18048.00
+2026-04-10 09:25:29,242 - INFO - main - Window 4 | Cluster 10: Solved 594 vars. Energy: 29890.00
+2026-04-10 09:25:29,677 - INFO - main - Window 4 | Cluster 13: Solved 251 vars. Energy: 14197.00
+2026-04-10 09:25:30,660 - INFO - main - Window 4 | Cluster 0: Solved 491 vars. Energy: 20076.00
+2026-04-10 09:25:31,277 - INFO - main - Window 4 | Cluster 8: Solved 342 vars. Energy: 20167.00
+2026-04-10 09:25:32,305 - INFO - main - Window 4 | Cluster 1: Solved 517 vars. Energy: 22026.00
+2026-04-10 09:25:33,288 - INFO - main - Window 4 | Cluster 11: Solved 493 vars. Energy: 24149.00
+2026-04-10 09:25:34,007 - INFO - main - Window 4 | Cluster 2: Solved 381 vars. Energy: 19037.00
+2026-04-10 09:25:34,009 - INFO - main - Phase 4 Complete. Optimal connections saved to D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\optimized_sub_routes.pkl
+2026-04-10 09:25:34,009 - INFO - main - 
+--- Phase 5: Route Stitching & Global Repair started ---
+2026-04-10 09:25:34,009 - INFO - route_stitcher - Starting Tail Path Construction and Global Repair...
+2026-04-10 09:25:34,016 - INFO - route_stitcher - Repair Complete. Resolved 30 conflicting assignments.
+2026-04-10 09:25:34,025 - INFO - route_stitcher - Extracted 565 continuous candidate tail routes.
+2026-04-10 09:25:34,026 - INFO - main - Phase 5 Complete. Generated 565 flyable aircraft schedules.
+2026-04-10 09:25:34,026 - INFO - main - 
+--- Phase 11: Final Tail Assignment started ---
+2026-04-10 09:25:34,026 - INFO - tail_assigner - Starting Final Tail Assignment Phase...
+2026-04-10 09:25:34,026 - INFO - tail_assigner - Running Fragment Combiner (with MIN_TAT enforcement)...
+2026-04-10 09:25:35,146 - INFO - tail_assigner - Condensed 565 fragments -> 473 full-day routes.
+2026-04-10 09:25:35,147 - INFO - tail_assigner - Fleet: 350 tails | Routes: 473
+2026-04-10 09:25:35,335 - INFO - tail_assigner - Running Linear Sum Assignment solver...
+2026-04-10 09:25:35,337 - WARNING - tail_assigner - 123 routes (400 flights) could not be assigned — forwarding to LNS.
+2026-04-10 09:25:35,343 - INFO - tail_assigner - Assigned 350 physical tails.
+2026-04-10 09:25:35,344 - INFO - main - 
+--- Phase 13: Iterative Improvement started (123 orphans) ---
+2026-04-10 09:25:35,344 - INFO - iterative_optimizer - Starting LNS. iterations=3, MIN_TAT=35 min, orphan_chains=123
+2026-04-10 09:25:35,346 - INFO - iterative_optimizer - --- Iteration 1 | orphan chains: 123 ---
+2026-04-10 09:28:49,955 - INFO - iterative_optimizer -   [SPLIT]    F1444_2444 after idx 1 on Tail VT084X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:28:49,980 - INFO - iterative_optimizer -   [SPLIT]    F1534_2534 after idx 1 on Tail VT005X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:28:49,988 - INFO - iterative_optimizer -   [SPLIT]    F2093_3093 after idx 1 on Tail VT096X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:28:49,990 - INFO - iterative_optimizer -   [SPLIT]    F465_1465 after idx 1 on Tail VT084X; suffix (2 flights) deferred (depth->1)
+2026-04-10 09:28:50,015 - INFO - iterative_optimizer -   [SPLIT]    F1738_2738 after idx 1 on Tail VT005X; suffix (2 flights) deferred (depth->1)
+2026-04-10 09:28:50,027 - INFO - iterative_optimizer -   [SPLIT]    F1831_2831 after idx 1 on Tail VT086X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:28:50,053 - INFO - iterative_optimizer -   [SPLIT]    F1478_2478 after idx 1 on Tail VT110X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:08,834 - INFO - iterative_optimizer -   [SPLIT]    F1921_2921 after idx 0 on Tail VT089X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:09,762 - INFO - iterative_optimizer -   [SPLIT]    F939_1939 after idx 0 on Tail VT089X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:13,306 - INFO - iterative_optimizer -   [SPLIT]    F1328_2328 after idx 0 on Tail VT239X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:16,783 - INFO - iterative_optimizer -   [SPLIT]    F1465_2465 after idx 0 on Tail VT089X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:16,959 - INFO - iterative_optimizer -   [SPLIT]    F815_1815 after idx 0 on Tail VT242X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:16,971 - INFO - iterative_optimizer -   [SPLIT]    F319_1319 after idx 0 on Tail VT086X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:16,984 - INFO - iterative_optimizer -   [SPLIT]    F248_1248 after idx 0 on Tail VT086X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,013 - INFO - iterative_optimizer -   [SPLIT]    F1954_2954 after idx 0 on Tail VT122X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,019 - INFO - iterative_optimizer -   [SPLIT]    F240_1240 after idx 0 on Tail VT102X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,031 - INFO - iterative_optimizer -   [SPLIT]    F1370_2370 after idx 0 on Tail VT086X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,034 - INFO - iterative_optimizer -   [SPLIT]    F698_1698 after idx 0 on Tail VT097X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,218 - INFO - iterative_optimizer -   [SPLIT]    F1293_2293 after idx 0 on Tail VT129X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,220 - INFO - iterative_optimizer -   [SPLIT]    F1794_2794 after idx 1 on Tail VT084X; suffix (2 flights) deferred (depth->1)
+2026-04-10 09:29:17,225 - INFO - iterative_optimizer -   [SPLIT]    F1757_2757 after idx 1 on Tail VT102X; suffix (2 flights) deferred (depth->1)
+2026-04-10 09:29:17,229 - INFO - iterative_optimizer -   [SPLIT]    F1571_2571 after idx 1 on Tail VT097X; suffix (2 flights) deferred (depth->1)
+2026-04-10 09:29:17,257 - INFO - iterative_optimizer -   [SPLIT]    F799_1799 after idx 0 on Tail VT110X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,273 - INFO - iterative_optimizer -   [SPLIT]    F153_1153 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,301 - INFO - iterative_optimizer -   [SPLIT]    F847_1847 after idx 0 on Tail VT110X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,306 - INFO - iterative_optimizer -   [SPLIT]    F1614_2614 after idx 0 on Tail VT102X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,311 - INFO - iterative_optimizer -   [SPLIT]    F1943_2943 after idx 0 on Tail VT102X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,317 - INFO - iterative_optimizer -   [SPLIT]    F1384_2384 after idx 0 on Tail VT102X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,329 - INFO - iterative_optimizer -   [SPLIT]    F326_1326 after idx 0 on Tail VT086X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,343 - INFO - iterative_optimizer -   [SPLIT]    F711_1711 after idx 0 on Tail VT143X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,356 - INFO - iterative_optimizer -   [SPLIT]    F1250_2250 after idx 0 on Tail VT143X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,370 - INFO - iterative_optimizer -   [SPLIT]    F1777_2777 after idx 0 on Tail VT143X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,376 - INFO - iterative_optimizer -   [SPLIT]    F425_1425 after idx 0 on Tail VT102X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,384 - INFO - iterative_optimizer -   [SPLIT]    F221_1221 after idx 0 on Tail VT096X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,396 - INFO - iterative_optimizer -   [SPLIT]    F1000_2000 after idx 0 on Tail VT086X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,398 - INFO - iterative_optimizer -   [SPLIT]    F1726_2726 after idx 0 on Tail VT084X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,408 - INFO - iterative_optimizer -   [SPLIT]    F2100_3100 after idx 0 on Tail VT135X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,410 - INFO - iterative_optimizer -   [SPLIT]    F1232_2232 after idx 0 on Tail VT084X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,419 - INFO - iterative_optimizer -   [SPLIT]    F1042_2042 after idx 0 on Tail VT117X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,422 - INFO - iterative_optimizer -   [SPLIT]    F388_1388 after idx 0 on Tail VT097X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,453 - INFO - iterative_optimizer -   [SPLIT]    F1508_2508 after idx 1 on Tail VT080X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,478 - INFO - iterative_optimizer -   [SPLIT]    F2081_3081 after idx 1 on Tail VT005X; suffix (2 flights) deferred (depth->1)
+2026-04-10 09:29:17,485 - INFO - iterative_optimizer -   [SPLIT]    F420_1420 after idx 1 on Tail VT096X; suffix (2 flights) deferred (depth->1)
+2026-04-10 09:29:17,488 - INFO - iterative_optimizer -   [SPLIT]    F1450_2450 after idx 0 on Tail VT097X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,492 - INFO - iterative_optimizer -   [SPLIT]    F223_1223 after idx 0 on Tail VT097X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,518 - INFO - iterative_optimizer -   [SPLIT]    F805_1805 after idx 1 on Tail VT160X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,533 - INFO - iterative_optimizer -   [SPLIT]    F486_1486 after idx 0 on Tail VT086X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,534 - INFO - iterative_optimizer -   [SPLIT]    F1437_2437 after idx 0 on Tail VT084X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,569 - INFO - iterative_optimizer -   [SPLIT]    F1649_2649 after idx 1 on Tail VT080X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,603 - INFO - iterative_optimizer -   [SPLIT]    F346_1346 after idx 1 on Tail VT080X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,609 - INFO - iterative_optimizer -   [SPLIT]    F451_1451 after idx 0 on Tail VT096X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,623 - INFO - iterative_optimizer -   [SPLIT]    F188_1188 after idx 0 on Tail VT143X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,639 - INFO - iterative_optimizer -   [SPLIT]    F1995_2995 after idx 0 on Tail VT149X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,644 - INFO - iterative_optimizer -   [SPLIT]    F68_1068 after idx 0 on Tail VT102X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,651 - INFO - iterative_optimizer -   [SPLIT]    F573_1573 after idx 0 on Tail VT102X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,680 - INFO - iterative_optimizer -   [SPLIT]    F1342_2342 after idx 1 on Tail VT005X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,687 - INFO - iterative_optimizer -   [SPLIT]    F333_1333 after idx 0 on Tail VT096X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,701 - INFO - iterative_optimizer -   [SPLIT]    F1825_2825 after idx 0 on Tail VT086X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,727 - INFO - iterative_optimizer -   [SPLIT]    F49_1049 after idx 1 on Tail VT005X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,728 - INFO - iterative_optimizer -   [SPLIT]    F821_1821 after idx 0 on Tail VT084X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,730 - INFO - iterative_optimizer -   [SPLIT]    F1213_2213 after idx 0 on Tail VT084X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,756 - INFO - iterative_optimizer -   [SPLIT]    F1836_2836 after idx 1 on Tail VT005X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,771 - INFO - iterative_optimizer -   [SPLIT]    F835_1835 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,798 - INFO - iterative_optimizer -   [SPLIT]    F202_1202 after idx 1 on Tail VT005X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,807 - INFO - iterative_optimizer -   [SPLIT]    F965_1965 after idx 0 on Tail VT135X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,822 - INFO - iterative_optimizer -   [SPLIT]    F146_1146 after idx 0 on Tail VT143X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,826 - INFO - iterative_optimizer -   [SPLIT]    F878_1878 after idx 0 on Tail VT097X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,856 - INFO - iterative_optimizer -   [SPLIT]    F1984_2984 after idx 1 on Tail VT160X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,857 - INFO - iterative_optimizer -   [SPLIT]    F1455_2455 after idx 0 on Tail VT084X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,868 - INFO - iterative_optimizer -   [SPLIT]    F560_1560 after idx 0 on Tail VT117X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,918 - INFO - iterative_optimizer -   [SPLIT]    F1854_2854 after idx 1 on Tail VT214X; suffix (3 flights) deferred (depth->1)
+2026-04-10 09:29:17,968 - INFO - iterative_optimizer -   [SPLIT]    F614_1614 after idx 1 on Tail VT214X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:17,978 - INFO - iterative_optimizer -   [SPLIT]    F1263_2263 after idx 0 on Tail VT135X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,029 - INFO - iterative_optimizer -   [SPLIT]    F1288_2288 after idx 1 on Tail VT214X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,036 - INFO - iterative_optimizer -   [SPLIT]    F686_1686 after idx 0 on Tail VT096X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,072 - INFO - iterative_optimizer -   [SPLIT]    F1318_2318 after idx 1 on Tail VT080X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,092 - INFO - iterative_optimizer -   [SPLIT]    F1631_2631 after idx 0 on Tail VT161X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,108 - INFO - iterative_optimizer -   [SPLIT]    F793_1793 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,110 - INFO - iterative_optimizer -   [SPLIT]    F195_1195 after idx 0 on Tail VT084X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,160 - INFO - iterative_optimizer -   [SPLIT]    F1413_2413 after idx 1 on Tail VT214X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,169 - INFO - iterative_optimizer -   [SPLIT]    F438_1438 after idx 0 on Tail VT135X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,171 - INFO - iterative_optimizer -   [SPLIT]    F1190_2190 after idx 0 on Tail VT084X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,180 - INFO - iterative_optimizer -   [SPLIT]    F1432_2432 after idx 0 on Tail VT135X; suffix (4 flights) deferred (depth->1)
+2026-04-10 09:29:18,180 - INFO - iterative_optimizer - Iteration 1 complete. stuck=40, spare_assigned=0, deferred_suffixes=83, next_pool=123
+2026-04-10 09:29:18,180 - INFO - iterative_optimizer - --- Iteration 2 | orphan chains: 123 ---
+2026-04-10 09:30:37,860 - INFO - iterative_optimizer -   [APPEND]   F511_1511 -> tail-end of Tail VT239X (depth=1)
+2026-04-10 09:30:40,960 - INFO - iterative_optimizer -   [APPEND]   F1685_2685 -> tail-end of Tail VT129X (depth=1)
+2026-04-10 09:31:36,602 - INFO - iterative_optimizer -   [APPEND]   F160_1160 -> tail-end of Tail VT242X (depth=1)
+2026-04-10 09:33:10,174 - INFO - iterative_optimizer -   [SPLIT]    F1444_2444 after idx 0 on Tail VT183X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:10,270 - INFO - iterative_optimizer -   [SPLIT]    F1534_2534 after idx 0 on Tail VT140X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:10,338 - INFO - iterative_optimizer -   [SPLIT]    F465_1465 after idx 1 on Tail VT099X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:10,360 - INFO - iterative_optimizer -   [SPLIT]    F1301_2301 after idx 0 on Tail VT029X; suffix (5 flights) deferred (depth->2)
+2026-04-10 09:33:10,384 - INFO - iterative_optimizer -   [SPLIT]    F7_1007 after idx 0 on Tail VT056X; suffix (5 flights) deferred (depth->2)
+2026-04-10 09:33:10,467 - INFO - iterative_optimizer -   [SPLIT]    F1738_2738 after idx 0 on Tail VT140X; suffix (2 flights) deferred (depth->2)
+2026-04-10 09:33:10,470 - INFO - iterative_optimizer -   [SPLIT]    F1795_2795 after idx 1 on Tail VT128X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:10,483 - INFO - iterative_optimizer -   [SPLIT]    F74_1074 after idx 1 on Tail VT127X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:10,507 - INFO - iterative_optimizer -   [SPLIT]    F1991_2991 after idx 0 on Tail VT056X; suffix (2 flights) deferred (depth->2)
+2026-04-10 09:33:11,521 - INFO - iterative_optimizer -   [SPLIT]    F1921_2921 after idx 0 on Tail VT089X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:11,524 - INFO - iterative_optimizer -   [SPLIT]    F917_1917 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:12,367 - INFO - iterative_optimizer -   [SPLIT]    F939_1939 after idx 0 on Tail VT089X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,394 - INFO - iterative_optimizer -   [SPLIT]    F1418_2418 after idx 0 on Tail VT083X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:12,401 - INFO - iterative_optimizer -   [SPLIT]    F1830_2830 after idx 0 on Tail VT127X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:12,413 - INFO - iterative_optimizer -   [SPLIT]    F319_1319 after idx 0 on Tail VT031X; suffix (5 flights) deferred (depth->2)
+2026-04-10 09:33:12,424 - INFO - iterative_optimizer -   [SPLIT]    F248_1248 after idx 0 on Tail VT031X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,508 - INFO - iterative_optimizer -   [SPLIT]    F1329_2329 after idx 0 on Tail VT140X; suffix (2 flights) deferred (depth->2)
+2026-04-10 09:33:12,514 - INFO - iterative_optimizer -   [SPLIT]    F799_1799 after idx 1 on Tail VT149X; suffix (2 flights) deferred (depth->2)
+2026-04-10 09:33:12,516 - INFO - iterative_optimizer -   [SPLIT]    F1614_2614 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,517 - INFO - iterative_optimizer -   [SPLIT]    F1943_2943 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,526 - INFO - iterative_optimizer -   [SPLIT]    F1370_2370 after idx 0 on Tail VT031X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,556 - INFO - iterative_optimizer -   [SPLIT]    F711_1711 after idx 1 on Tail VT141X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,599 - INFO - iterative_optimizer -   [SPLIT]    F1250_2250 after idx 1 on Tail VT141X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,602 - INFO - iterative_optimizer -   [SPLIT]    F1384_2384 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,625 - INFO - iterative_optimizer -   [SPLIT]    F297_1297 after idx 0 on Tail VT083X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,635 - INFO - iterative_optimizer -   [SPLIT]    F326_1326 after idx 0 on Tail VT127X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,682 - INFO - iterative_optimizer -   [SPLIT]    F1726_2726 after idx 1 on Tail VT168X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,693 - INFO - iterative_optimizer -   [SPLIT]    F128_1128 after idx 2 on Tail VT031X; suffix (1 flights) deferred (depth->2)
+2026-04-10 09:33:12,706 - INFO - iterative_optimizer -   [SPLIT]    F388_1388 after idx 1 on Tail VT031X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:12,713 - INFO - iterative_optimizer -   [SPLIT]    F1450_2450 after idx 3 on Tail VT149X; suffix (1 flights) deferred (depth->2)
+2026-04-10 09:33:12,736 - INFO - iterative_optimizer -   [SPLIT]    F69_1069 after idx 0 on Tail VT029X; suffix (2 flights) deferred (depth->2)
+2026-04-10 09:33:12,749 - INFO - iterative_optimizer -   [SPLIT]    F1000_2000 after idx 0 on Tail VT127X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,800 - INFO - iterative_optimizer -   [SPLIT]    F1232_2232 after idx 1 on Tail VT168X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,825 - INFO - iterative_optimizer -   [SPLIT]    F1508_2508 after idx 0 on Tail VT056X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,857 - INFO - iterative_optimizer -   [SPLIT]    F1777_2777 after idx 1 on Tail VT141X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,861 - INFO - iterative_optimizer -   [SPLIT]    F153_1153 after idx 0 on Tail VT149X; suffix (6 flights) deferred (depth->2)
+2026-04-10 09:33:12,863 - INFO - iterative_optimizer -   [SPLIT]    F425_1425 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,939 - INFO - iterative_optimizer -   [SPLIT]    F2081_3081 after idx 0 on Tail VT140X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:12,944 - INFO - iterative_optimizer -   [SPLIT]    F2100_3100 after idx 0 on Tail VT125X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:12,954 - INFO - iterative_optimizer -   [SPLIT]    F223_1223 after idx 1 on Tail VT127X; suffix (2 flights) deferred (depth->2)
+2026-04-10 09:33:12,987 - INFO - iterative_optimizer -   [SPLIT]    F1042_2042 after idx 0 on Tail VT117X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:13,085 - INFO - iterative_optimizer -   [SPLIT]    F499_1499 after idx 0 on Tail VT140X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:13,395 - INFO - iterative_optimizer -   [SPLIT]    F1711_2711 after idx 0 on Tail VT252X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:13,490 - INFO - iterative_optimizer -   [SPLIT]    F284_1284 after idx 0 on Tail VT140X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:13,498 - INFO - iterative_optimizer -   [SPLIT]    F1476_2476 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:13,516 - INFO - iterative_optimizer -   [SPLIT]    F1126_2126 after idx 1 on Tail VT031X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:13,932 - INFO - iterative_optimizer -   [SPLIT]    F1172_2172 after idx 0 on Tail VT252X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:13,940 - INFO - iterative_optimizer -   [SPLIT]    F1048_2048 after idx 0 on Tail VT149X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:13,942 - INFO - iterative_optimizer -   [SPLIT]    F240_1240 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,040 - INFO - iterative_optimizer -   [SPLIT]    F734_1734 after idx 0 on Tail VT099X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,115 - INFO - iterative_optimizer -   [SPLIT]    F376_1376 after idx 0 on Tail VT107X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,129 - INFO - iterative_optimizer -   [SPLIT]    F1200_2200 after idx 0 on Tail VT125X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,167 - INFO - iterative_optimizer -   [SPLIT]    F25_1025 after idx 0 on Tail VT117X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,218 - INFO - iterative_optimizer -   [SPLIT]    F698_1698 after idx 0 on Tail VT097X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,238 - INFO - iterative_optimizer -   [SPLIT]    F1649_2649 after idx 0 on Tail VT056X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,266 - INFO - iterative_optimizer -   [SPLIT]    F221_1221 after idx 0 on Tail VT083X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,269 - INFO - iterative_optimizer -   [SPLIT]    F68_1068 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,295 - INFO - iterative_optimizer -   [SPLIT]    F451_1451 after idx 0 on Tail VT083X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,304 - INFO - iterative_optimizer -   [SPLIT]    F486_1486 after idx 0 on Tail VT127X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,382 - INFO - iterative_optimizer -   [SPLIT]    F1342_2342 after idx 0 on Tail VT140X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,423 - INFO - iterative_optimizer -   [SPLIT]    F1437_2437 after idx 1 on Tail VT168X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,466 - INFO - iterative_optimizer -   [SPLIT]    F821_1821 after idx 1 on Tail VT168X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,539 - INFO - iterative_optimizer -   [SPLIT]    F49_1049 after idx 0 on Tail VT140X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,543 - INFO - iterative_optimizer -   [SPLIT]    F1995_2995 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,632 - INFO - iterative_optimizer -   [SPLIT]    F1836_2836 after idx 0 on Tail VT140X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,659 - INFO - iterative_optimizer -   [SPLIT]    F188_1188 after idx 1 on Tail VT141X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,680 - INFO - iterative_optimizer -   [SPLIT]    F805_1805 after idx 0 on Tail VT029X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,729 - INFO - iterative_optimizer -   [SPLIT]    F1213_2213 after idx 1 on Tail VT168X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,788 - INFO - iterative_optimizer -   [SPLIT]    F1854_2854 after idx 1 on Tail VT107X; suffix (3 flights) deferred (depth->2)
+2026-04-10 09:33:14,795 - INFO - iterative_optimizer -   [SPLIT]    F965_1965 after idx 0 on Tail VT125X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,848 - INFO - iterative_optimizer -   [SPLIT]    F614_1614 after idx 1 on Tail VT107X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,871 - INFO - iterative_optimizer -   [SPLIT]    F333_1333 after idx 0 on Tail VT083X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,892 - INFO - iterative_optimizer -   [SPLIT]    F346_1346 after idx 0 on Tail VT056X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,939 - INFO - iterative_optimizer -   [SPLIT]    F528_1528 after idx 0 on Tail VT161X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,943 - INFO - iterative_optimizer -   [SPLIT]    F835_1835 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:14,991 - INFO - iterative_optimizer -   [SPLIT]    F1455_2455 after idx 1 on Tail VT168X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:15,070 - INFO - iterative_optimizer -   [SPLIT]    F1288_2288 after idx 1 on Tail VT107X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:15,076 - INFO - iterative_optimizer -   [SPLIT]    F1263_2263 after idx 0 on Tail VT125X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:15,125 - INFO - iterative_optimizer -   [SPLIT]    F195_1195 after idx 1 on Tail VT168X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:15,133 - INFO - iterative_optimizer -   [SPLIT]    F438_1438 after idx 0 on Tail VT125X; suffix (4 flights) deferred (depth->2)
+2026-04-10 09:33:15,133 - INFO - iterative_optimizer - Iteration 2 complete. stuck=40, spare_assigned=0, deferred_suffixes=80, next_pool=120
+2026-04-10 09:33:15,133 - INFO - iterative_optimizer - --- Iteration 3 | orphan chains: 120 ---
+2026-04-10 09:35:02,848 - INFO - iterative_optimizer -   [APPEND]   F1991_2991 -> tail-end of Tail VT089X (depth=2)
+2026-04-10 09:36:59,927 - INFO - iterative_optimizer -   [SPLIT]    F2027_3027 after idx 0 on Tail VT056X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:36:59,929 - INFO - iterative_optimizer -   [SPLIT]    F427_1427 after idx 1 on Tail VT117X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:00,006 - INFO - iterative_optimizer -   [SPLIT]    F1534_2534 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:00,071 - INFO - iterative_optimizer -   [SPLIT]    F7_1007 after idx 0 on Tail VT056X; suffix (1 flights) deferred (depth->3)
+2026-04-10 09:37:00,147 - INFO - iterative_optimizer -   [SPLIT]    F1738_2738 after idx 0 on Tail VT088X; suffix (2 flights) deferred (depth->3)
+2026-04-10 09:37:00,223 - INFO - iterative_optimizer -   [SPLIT]    F1115_2115 after idx 0 on Tail VT088X; suffix (2 flights) deferred (depth->3)
+2026-04-10 09:37:00,257 - INFO - iterative_optimizer -   [SPLIT]    F1301_2301 after idx 0 on Tail VT132X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:00,260 - INFO - iterative_optimizer -   [SPLIT]    F1892_2892 after idx 1 on Tail VT117X; suffix (1 flights) deferred (depth->3)
+2026-04-10 09:37:00,315 - INFO - iterative_optimizer -   [SPLIT]    F99_1099 after idx 0 on Tail VT200X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:00,326 - INFO - iterative_optimizer -   [SPLIT]    F266_1266 after idx 0 on Tail VT125X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:00,331 - INFO - iterative_optimizer -   [SPLIT]    F327_1327 after idx 0 on Tail VT161X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:01,027 - INFO - iterative_optimizer -   [SPLIT]    F1465_2465 after idx 0 on Tail VT089X; suffix (6 flights) deferred (depth->3)
+2026-04-10 09:37:01,679 - INFO - iterative_optimizer -   [SPLIT]    F1921_2921 after idx 0 on Tail VT089X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,688 - INFO - iterative_optimizer -   [SPLIT]    F319_1319 after idx 0 on Tail VT031X; suffix (5 flights) deferred (depth->3)
+2026-04-10 09:37:01,696 - INFO - iterative_optimizer -   [SPLIT]    F1705_2705 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:01,702 - INFO - iterative_optimizer -   [SPLIT]    F1614_2614 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,711 - INFO - iterative_optimizer -   [SPLIT]    F248_1248 after idx 0 on Tail VT031X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,714 - INFO - iterative_optimizer -   [SPLIT]    F872_1872 after idx 0 on Tail VT099X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:01,717 - INFO - iterative_optimizer -   [SPLIT]    F711_1711 after idx 0 on Tail VT099X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,723 - INFO - iterative_optimizer -   [SPLIT]    F1943_2943 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,747 - INFO - iterative_optimizer -   [SPLIT]    F1418_2418 after idx 0 on Tail VT096X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:01,755 - INFO - iterative_optimizer -   [SPLIT]    F1830_2830 after idx 0 on Tail VT031X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,763 - INFO - iterative_optimizer -   [SPLIT]    F657_1657 after idx 2 on Tail VT031X; suffix (1 flights) deferred (depth->3)
+2026-04-10 09:37:01,771 - INFO - iterative_optimizer -   [SPLIT]    F326_1326 after idx 0 on Tail VT031X; suffix (5 flights) deferred (depth->3)
+2026-04-10 09:37:01,804 - INFO - iterative_optimizer -   [SPLIT]    F1726_2726 after idx 1 on Tail VT064X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:01,807 - INFO - iterative_optimizer -   [SPLIT]    F1250_2250 after idx 0 on Tail VT099X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,813 - INFO - iterative_optimizer -   [SPLIT]    F1384_2384 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,887 - INFO - iterative_optimizer -   [SPLIT]    F1329_2329 after idx 0 on Tail VT088X; suffix (2 flights) deferred (depth->3)
+2026-04-10 09:37:01,964 - INFO - iterative_optimizer -   [SPLIT]    F2081_3081 after idx 0 on Tail VT088X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,967 - INFO - iterative_optimizer -   [SPLIT]    F2038_3038 after idx 0 on Tail VT099X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,973 - INFO - iterative_optimizer -   [SPLIT]    F425_1425 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:01,975 - INFO - iterative_optimizer -   [SPLIT]    F388_1388 after idx 1 on Tail VT117X; suffix (2 flights) deferred (depth->3)
+2026-04-10 09:37:01,994 - INFO - iterative_optimizer -   [SPLIT]    F153_1153 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:01,998 - INFO - iterative_optimizer -   [SPLIT]    F1551_2551 after idx 0 on Tail VT099X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,008 - INFO - iterative_optimizer -   [SPLIT]    F2100_3100 after idx 0 on Tail VT125X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,010 - INFO - iterative_optimizer -   [SPLIT]    F1042_2042 after idx 0 on Tail VT117X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,057 - INFO - iterative_optimizer -   [SPLIT]    F1508_2508 after idx 0 on Tail VT056X; suffix (2 flights) deferred (depth->3)
+2026-04-10 09:37:02,082 - INFO - iterative_optimizer -   [SPLIT]    F297_1297 after idx 0 on Tail VT096X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,114 - INFO - iterative_optimizer -   [SPLIT]    F1232_2232 after idx 1 on Tail VT064X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,117 - INFO - iterative_optimizer -   [SPLIT]    F1777_2777 after idx 0 on Tail VT099X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,124 - INFO - iterative_optimizer -   [SPLIT]    F69_1069 after idx 1 on Tail VT128X; suffix (2 flights) deferred (depth->3)
+2026-04-10 09:37:02,176 - INFO - iterative_optimizer -   [SPLIT]    F1794_2794 after idx 0 on Tail VT200X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,226 - INFO - iterative_optimizer -   [SPLIT]    F470_1470 after idx 0 on Tail VT200X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,300 - INFO - iterative_optimizer -   [SPLIT]    F228_1228 after idx 0 on Tail VT088X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,320 - INFO - iterative_optimizer -   [SPLIT]    F793_1793 after idx 0 on Tail VT149X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,345 - INFO - iterative_optimizer -   [SPLIT]    F2099_3099 after idx 0 on Tail VT096X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,352 - INFO - iterative_optimizer -   [SPLIT]    F858_1858 after idx 0 on Tail VT031X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,365 - INFO - iterative_optimizer -   [SPLIT]    F1787_2787 after idx 0 on Tail VT076X; suffix (5 flights) deferred (depth->3)
+2026-04-10 09:37:02,374 - INFO - iterative_optimizer -   [SPLIT]    F400_1400 after idx 0 on Tail VT125X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,376 - INFO - iterative_optimizer -   [SPLIT]    F560_1560 after idx 0 on Tail VT117X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,428 - INFO - iterative_optimizer -   [SPLIT]    F499_1499 after idx 1 on Tail VT200X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,544 - INFO - iterative_optimizer -   [SPLIT]    F1711_2711 after idx 0 on Tail VT129X; suffix (6 flights) deferred (depth->3)
+2026-04-10 09:37:02,551 - INFO - iterative_optimizer -   [SPLIT]    F1476_2476 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,591 - INFO - iterative_optimizer -   [SPLIT]    F515_1515 after idx 0 on Tail VT033X; suffix (5 flights) deferred (depth->3)
+2026-04-10 09:37:02,604 - INFO - iterative_optimizer -   [SPLIT]    F878_1878 after idx 0 on Tail VT076X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,611 - INFO - iterative_optimizer -   [SPLIT]    F240_1240 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,637 - INFO - iterative_optimizer -   [SPLIT]    F221_1221 after idx 0 on Tail VT096X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,648 - INFO - iterative_optimizer -   [SPLIT]    F1000_2000 after idx 0 on Tail VT031X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,726 - INFO - iterative_optimizer -   [SPLIT]    F284_1284 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,761 - INFO - iterative_optimizer -   [SPLIT]    F1437_2437 after idx 1 on Tail VT064X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:02,837 - INFO - iterative_optimizer -   [SPLIT]    F1342_2342 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,857 - INFO - iterative_optimizer -   [SPLIT]    F1048_2048 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,937 - INFO - iterative_optimizer -   [SPLIT]    F49_1049 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,972 - INFO - iterative_optimizer -   [SPLIT]    F821_1821 after idx 1 on Tail VT064X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:02,983 - INFO - iterative_optimizer -   [SPLIT]    F1200_2200 after idx 0 on Tail VT125X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,035 - INFO - iterative_optimizer -   [SPLIT]    F1854_2854 after idx 0 on Tail VT200X; suffix (5 flights) deferred (depth->3)
+2026-04-10 09:37:03,061 - INFO - iterative_optimizer -   [SPLIT]    F451_1451 after idx 0 on Tail VT096X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,110 - INFO - iterative_optimizer -   [SPLIT]    F1649_2649 after idx 0 on Tail VT056X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:03,116 - INFO - iterative_optimizer -   [SPLIT]    F1631_2631 after idx 0 on Tail VT161X; suffix (3 flights) deferred (depth->3)
+2026-04-10 09:37:03,137 - INFO - iterative_optimizer -   [SPLIT]    F1995_2995 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,171 - INFO - iterative_optimizer -   [SPLIT]    F1213_2213 after idx 1 on Tail VT064X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,227 - INFO - iterative_optimizer -   [SPLIT]    F614_1614 after idx 0 on Tail VT200X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,238 - INFO - iterative_optimizer -   [SPLIT]    F965_1965 after idx 0 on Tail VT125X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,278 - INFO - iterative_optimizer -   [SPLIT]    F1455_2455 after idx 1 on Tail VT064X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,289 - INFO - iterative_optimizer -   [SPLIT]    F1263_2263 after idx 0 on Tail VT125X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,321 - INFO - iterative_optimizer -   [SPLIT]    F834_1834 after idx 0 on Tail VT132X; suffix (2 flights) deferred (depth->3)
+2026-04-10 09:37:03,370 - INFO - iterative_optimizer -   [SPLIT]    F1249_2249 after idx 0 on Tail VT056X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,380 - INFO - iterative_optimizer -   [SPLIT]    F1195_2195 after idx 0 on Tail VT031X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,401 - INFO - iterative_optimizer -   [SPLIT]    F917_1917 after idx 0 on Tail VT149X; suffix (4 flights) deferred (depth->3)
+2026-04-10 09:37:03,401 - INFO - iterative_optimizer - Iteration 3 complete. stuck=40, spare_assigned=0, deferred_suffixes=79, next_pool=119
+2026-04-10 09:37:03,405 - WARNING - iterative_optimizer - LNS finished. Forced 119 remaining chains (393 flights) to spare tails.
+2026-04-10 09:37:03,406 - INFO - iterative_optimizer - Final fleet: 350 physical tails + 119 spare tails = 469 total aircraft used.
+2026-04-10 09:37:03,406 - INFO - main - 
+--- Final Step: Exporting Operational Schedule ---
+2026-04-10 09:37:03,407 - INFO - exporter - Translating math variables to operational schedule format...
+2026-04-10 09:37:04,584 - INFO - exporter - SUCCESS: Human-readable operational schedule saved to: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\Final_Operational_Schedule.csv
+2026-04-10 09:37:04,585 - INFO - main - 
+--- FINAL DISPATCH PREVIEW ---
+2026-04-10 09:37:04,585 - INFO - main - Aircraft [ VT080X ] assigned to route: F219_1219 -> F474_1474 -> F1318_2318 -> F1832_2832 -> F2058_3058 -> F323_1323
+2026-04-10 09:37:04,585 - INFO - main - Aircraft [ VT081X ] assigned to route: F1539_2539 -> F710_1710 -> F2003_3003 -> F1129_2129 -> F2119_3119
+2026-04-10 09:37:04,587 - INFO - main - Aircraft [ VT235X ] assigned to route: F1304_2304 -> F1305_2305 -> F884_1884 -> F885_1885
+2026-04-10 09:37:04,587 - INFO - main - Aircraft [ VT236X ] assigned to route: F1953_2953 -> F450_1450 -> F154_1154 -> F1604_2604
+2026-04-10 09:37:04,587 - INFO - main - Aircraft [ VT082X ] assigned to route: F399_1399 -> F2068_3068 -> F590_1590 -> F1510_2510 -> F1963_2963
+2026-04-10 09:37:04,587 - INFO - main - 
+--- Pipeline Execution Finished Successfully ---

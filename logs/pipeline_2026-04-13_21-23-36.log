@@ -1,0 +1,67 @@
+2026-04-13 21:23:38,070 - INFO - main - ============================================================
+2026-04-13 21:23:38,070 - INFO - main -   Quantum-Inspired Tail Assignment Pipeline
+2026-04-13 21:23:38,071 - INFO - main -   Architecture: Baseline + QUBO Improvement
+2026-04-13 21:23:38,071 - INFO - main - ============================================================
+2026-04-13 21:23:38,071 - INFO - main - Phase 1+2: Building data and graph...
+2026-04-13 21:23:38,073 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-13 21:23:38,082 - INFO - data_processor - Required column check passed.
+2026-04-13 21:23:38,084 - INFO - data_processor - Null value check passed.
+2026-04-13 21:23:38,084 - INFO - data_processor - Engineering datetime features, unique flight IDs, and aircraft type...
+2026-04-13 21:23:38,097 - INFO - data_processor - Total flights loaded: 2120
+2026-04-13 21:23:38,098 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-13 21:23:38,098 - INFO - data_processor -   WIDE: 372 flights
+2026-04-13 21:23:38,099 - INFO - data_processor - Fleet: 350 unique tails | Airports: 14 | Date: 2025-03-01
+2026-04-13 21:23:38,100 - INFO - graph_builder - Executing Feasibility Filtering (vectorized)...
+2026-04-13 21:23:38,205 - INFO - graph_builder - Feasibility filter complete: 82,124 feasible edges (from 2120 flights, 4,494,400 theoretical combinations)
+2026-04-13 21:23:38,217 - INFO - graph_builder - Chain-starters (no incoming edge): 339 | Chain-enders (no outgoing edge): 208
+2026-04-13 21:23:38,218 - INFO - graph_builder - Theoretical minimum LNS orphan chains: max(0, chain-starters - fleet_size) = max(0, 339 - 350) = 0
+2026-04-13 21:23:38,223 - INFO - graph_builder - Constructing NetworkX Directed Graph...
+2026-04-13 21:23:42,359 - INFO - graph_builder - Graph built: 2,120 nodes | 82,124 edges
+2026-04-13 21:23:42,402 - INFO - main - Graph: 2120 nodes | 82124 edges
+2026-04-13 21:23:42,403 - INFO - main - Phase 0: Loading baseline feasible schedule...
+2026-04-13 21:23:42,403 - INFO - tail_assigner - Loading baseline schedule from original tail assignments...
+2026-04-13 21:23:42,521 - INFO - tail_assigner - Baseline loaded: 350 tails | 2120 flights | 100% feasible by construction.
+2026-04-13 21:23:42,522 - INFO - main - Baseline: 350 tails | 2120 flights | 0 violations guaranteed.
+2026-04-13 21:23:42,522 - INFO - main - Phase 3: Loading cached clusters...
+2026-04-13 21:23:42,588 - INFO - main - Phase 4: Loading cached QUBO results...
+2026-04-13 21:23:42,589 - INFO - main - Phase 5: Loading cached routes...
+2026-04-13 21:23:42,592 - INFO - route_stitcher - Chain sanitizer: all 592 chains are internally type-pure.
+2026-04-13 21:23:42,592 - INFO - main - Phase 11: Applying QUBO improvements to baseline...
+2026-04-13 21:23:42,593 - INFO - tail_assigner - Starting Tail Assignment Phase...
+2026-04-13 21:23:42,593 - INFO - tail_assigner - Applying QUBO improvements on top of baseline schedule...
+2026-04-13 21:23:42,615 - INFO - tail_assigner - Running Fragment Combiner (MIN_TAT + type enforcement)...
+2026-04-13 21:23:42,700 - INFO - tail_assigner - Fragment combiner: 592 fragments -> 471 improvement chains (388 NARROW, 83 WIDE).
+2026-04-13 21:23:42,702 - INFO - tail_assigner - QUBO improvements: 0 applied | 464 skipped (cross-tail or non-consecutive).
+2026-04-13 21:23:42,702 - INFO - tail_assigner - Post-improvement schedule: 350 tails | 2120 flights | 0 orphans.
+2026-04-13 21:23:42,704 - INFO - main - Phase 13: Running idle-time optimizer...
+2026-04-13 21:23:42,704 - INFO - iterative_optimizer - No orphan chains — running idle-time optimizer instead.
+2026-04-13 21:23:42,705 - INFO - iterative_optimizer - Starting Idle-Time Optimizer (baseline mode). Iterations: 5
+2026-04-13 21:23:42,817 - INFO - iterative_optimizer - Initial total idle time: 115887 minutes (1931.5 hrs)
+2026-04-13 21:23:42,864 - INFO - iterative_optimizer - Iteration 1: 5 swaps applied | total idle: 115790 min (1929.8 hrs)
+2026-04-13 21:23:42,912 - INFO - iterative_optimizer - Iteration 2: 1 swaps applied | total idle: 115771 min (1929.5 hrs)
+2026-04-13 21:23:42,960 - INFO - iterative_optimizer - Iteration 3: 1 swaps applied | total idle: 115757 min (1929.3 hrs)
+2026-04-13 21:23:43,008 - INFO - iterative_optimizer - Iteration 4: 1 swaps applied | total idle: 115728 min (1928.8 hrs)
+2026-04-13 21:23:43,058 - INFO - iterative_optimizer - Iteration 5: 1 swaps applied | total idle: 115696 min (1928.3 hrs)
+2026-04-13 21:23:43,063 - INFO - iterative_optimizer - Optimization complete: 115887 -> 115696 minutes idle (saved 191 min = 3.2 hrs)
+2026-04-13 21:23:43,064 - INFO - main - Final Step: Exporting schedule...
+2026-04-13 21:23:43,065 - INFO - exporter - Translating math variables to operational schedule format...
+2026-04-13 21:23:43,065 - INFO - exporter - Running post-pipeline schedule validator...
+2026-04-13 21:23:43,091 - ERROR - exporter - SCHEDULE VALIDATION FAILED — 3 violation(s) found:
+2026-04-13 21:23:43,091 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT077X: F478_1478 is NARROW but F2066_3066 is WIDE
+2026-04-13 21:23:43,092 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT078X: F483_1483 is NARROW but F224_1224 is WIDE
+2026-04-13 21:23:43,092 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT102X: F626_1626 is WIDE but F361_1361 is NARROW
+2026-04-13 21:23:43,151 - INFO - exporter - SUCCESS: Operational schedule saved to: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\Final_Operational_Schedule.csv
+2026-04-13 21:23:43,151 - INFO - exporter - Coverage: 2120 flights on physical tails | 0 flights on spare tails | 2120 total (100.0% physical coverage)
+2026-04-13 21:23:43,154 - INFO - main - --- FINAL DISPATCH PREVIEW (first 5 tails) ---
+2026-04-13 21:23:43,155 - INFO - main -   Aircraft [VT000X]: F0_1000 -> F1_1001 -> F2_1002 -> F3_1003 -> F4_1004
+2026-04-13 21:23:43,155 - INFO - main -   Aircraft [VT001X]: F6_1006 -> F7_1007 -> F8_1008 -> F9_1009 -> F10_1010 -> F11_1011
+2026-04-13 21:23:43,156 - INFO - main -   Aircraft [VT002X]: F12_1012 -> F13_1013 -> F14_1014 -> F15_1015 -> F16_1016 -> F17_1017
+2026-04-13 21:23:43,156 - INFO - main -   Aircraft [VT003X]: F18_1018 -> F19_1019 -> F20_1020 -> F21_1021 -> F22_1022 -> F23_1023
+2026-04-13 21:23:43,156 - INFO - main -   Aircraft [VT004X]: F24_1024 -> F25_1025 -> F26_1026 -> F27_1027 -> F28_1028 -> F29_1029
+2026-04-13 21:23:43,157 - INFO - main - ============================================================
+2026-04-13 21:23:43,157 - INFO - main -   FLEET SUMMARY
+2026-04-13 21:23:43,157 - INFO - main -   Physical tails: 350 / 350
+2026-04-13 21:23:43,158 - INFO - main -   Spare tails:    0 (target: 0)
+2026-04-13 21:23:43,158 - INFO - main -   Total flights:  2120 / 2120 (100.0% on physical tails)
+2026-04-13 21:23:43,158 - INFO - main -   Pipeline Execution Finished Successfully
+2026-04-13 21:23:43,158 - INFO - main - ============================================================

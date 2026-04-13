@@ -1,0 +1,813 @@
+2026-04-10 10:09:54,351 - INFO - main - ============================================================
+2026-04-10 10:09:54,351 - INFO - main -   Quantum-Inspired Tail Assignment Pipeline
+2026-04-10 10:09:54,352 - INFO - main - ============================================================
+2026-04-10 10:09:54,352 - INFO - main - Phase 1: Data Engineering started.
+2026-04-10 10:09:54,353 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-10 10:09:54,381 - INFO - data_processor - Required column check passed.
+2026-04-10 10:09:54,384 - INFO - data_processor - Null value check passed.
+2026-04-10 10:09:54,386 - INFO - data_processor - Engineering datetime features, unique flight IDs, and aircraft type...
+2026-04-10 10:09:54,407 - INFO - data_processor - Total flights loaded: 2120
+2026-04-10 10:09:54,409 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-10 10:09:54,409 - INFO - data_processor -   WIDE: 372 flights
+2026-04-10 10:09:54,411 - INFO - data_processor - Fleet: 350 unique tails | Airports: 14 | Date: 2025-03-01
+2026-04-10 10:09:54,411 - INFO - graph_builder - Executing Feasibility Filtering (vectorized)...
+2026-04-10 10:09:54,520 - INFO - graph_builder - Feasibility filter complete: 82,124 feasible edges (from 2120 flights, 4,494,400 theoretical combinations)
+2026-04-10 10:09:54,533 - INFO - graph_builder - Chain-starters (no incoming edge): 339 | Chain-enders (no outgoing edge): 208
+2026-04-10 10:09:54,534 - INFO - graph_builder - Theoretical minimum LNS orphan chains: max(0, chain-starters - fleet_size) = max(0, 339 - 350) = 0
+2026-04-10 10:09:54,538 - INFO - graph_builder - Constructing NetworkX Directed Graph...
+2026-04-10 10:09:58,670 - INFO - graph_builder - Graph built: 2,120 nodes | 82,124 edges
+2026-04-10 10:09:58,718 - INFO - main - Phase 1+2 complete. Graph saved.
+2026-04-10 10:09:58,719 - INFO - main - Graph: 2120 nodes | 82124 edges
+2026-04-10 10:09:58,720 - INFO - main - Phase 3: Loading cached clusters (FORCE_PHASE_3=False).
+2026-04-10 10:09:58,822 - INFO - main - Loaded 200 clusters.
+2026-04-10 10:09:58,823 - INFO - main - Phase 4: Loading cached QUBO results (FORCE_PHASE_4=False).
+2026-04-10 10:09:58,842 - INFO - main - Loaded 1578 optimized connections.
+2026-04-10 10:09:58,843 - INFO - main - Phase 5: Loading cached stitched routes (FORCE_PHASE_5=False).
+2026-04-10 10:09:58,859 - INFO - main - Loaded 561 candidate routes.
+2026-04-10 10:09:58,859 - INFO - main - Phase 11: Tail Assignment started.
+2026-04-10 10:09:58,859 - INFO - tail_assigner - Starting Final Tail Assignment Phase...
+2026-04-10 10:09:58,860 - INFO - tail_assigner - Running Fragment Combiner (with MIN_TAT enforcement)...
+2026-04-10 10:09:59,958 - INFO - tail_assigner - Condensed 561 fragments -> 470 full-day routes.
+2026-04-10 10:09:59,959 - INFO - tail_assigner - Fleet: 350 tails | Routes: 470
+2026-04-10 10:10:00,155 - INFO - tail_assigner - Running Linear Sum Assignment solver...
+2026-04-10 10:10:00,157 - WARNING - tail_assigner - 120 routes (393 flights) could not be assigned — forwarding to LNS.
+2026-04-10 10:10:00,163 - INFO - tail_assigner - Assigned 350 physical tails.
+2026-04-10 10:10:00,163 - INFO - main - Phase 13: LNS started (120 orphan chains).
+2026-04-10 10:10:00,165 - INFO - iterative_optimizer - Starting LNS. iterations=5, MIN_TAT=35 min, orphan_chains=120
+2026-04-10 10:10:00,165 - INFO - iterative_optimizer - Building O(1) flight lookup index...
+2026-04-10 10:10:00,269 - INFO - iterative_optimizer - Lookup index ready (2120 entries).
+2026-04-10 10:10:00,272 - INFO - iterative_optimizer - --- Iteration 1 | orphan chains: 120 ---
+2026-04-10 10:10:00,340 - INFO - iterative_optimizer -   [SPLIT]    F153_1153 after idx 0 on Tail VT085X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,341 - INFO - iterative_optimizer -   [SPLIT]    F1067_2067 after idx 0 on Tail VT024X; suffix (5 flights) deferred (depth->1)
+2026-04-10 10:10:00,341 - INFO - iterative_optimizer -   [SPLIT]    F993_1993 after idx 0 on Tail VT110X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,342 - INFO - iterative_optimizer -   [SPLIT]    F444_1444 after idx 1 on Tail VT027X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,342 - INFO - iterative_optimizer -   [SPLIT]    F573_1573 after idx 0 on Tail VT096X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,343 - INFO - iterative_optimizer -   [SPLIT]    F2093_3093 after idx 1 on Tail VT126X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,343 - INFO - iterative_optimizer -   [SPLIT]    F560_1560 after idx 0 on Tail VT083X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,343 - INFO - iterative_optimizer -   [SPLIT]    F388_1388 after idx 1 on Tail VT038X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,344 - INFO - iterative_optimizer -   [SPLIT]    F1432_2432 after idx 0 on Tail VT175X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,359 - INFO - iterative_optimizer -   [SPLIT]    F289_1289 after idx 0 on Tail VT242X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,361 - INFO - iterative_optimizer -   [SPLIT]    F1589_2589 after idx 0 on Tail VT010X; suffix (5 flights) deferred (depth->1)
+2026-04-10 10:10:00,362 - INFO - iterative_optimizer -   [SPLIT]    F2073_3073 after idx 0 on Tail VT081X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,364 - INFO - iterative_optimizer -   [SPLIT]    F552_1552 after idx 0 on Tail VT100X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,364 - INFO - iterative_optimizer -   [SPLIT]    F240_1240 after idx 0 on Tail VT110X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,364 - INFO - iterative_optimizer -   [SPLIT]    F1794_2794 after idx 0 on Tail VT064X; suffix (5 flights) deferred (depth->1)
+2026-04-10 10:10:00,365 - INFO - iterative_optimizer -   [SPLIT]    F693_1693 after idx 1 on Tail VT019X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,365 - INFO - iterative_optimizer -   [SPLIT]    F788_1788 after idx 0 on Tail VT042X; suffix (5 flights) deferred (depth->1)
+2026-04-10 10:10:00,365 - INFO - iterative_optimizer -   [SPLIT]    F1444_2444 after idx 1 on Tail VT101X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,366 - INFO - iterative_optimizer -   [SPLIT]    F1226_2226 after idx 1 on Tail VT126X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,366 - INFO - iterative_optimizer -   [SPLIT]    F1306_2306 after idx 0 on Tail VT194X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,366 - INFO - iterative_optimizer -   [SPLIT]    F1943_2943 after idx 1 on Tail VT100X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,367 - INFO - iterative_optimizer -   [SPLIT]    F1384_2384 after idx 1 on Tail VT100X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,367 - INFO - iterative_optimizer -   [SPLIT]    F1017_2017 after idx 0 on Tail VT013X; suffix (5 flights) deferred (depth->1)
+2026-04-10 10:10:00,367 - INFO - iterative_optimizer -   [SPLIT]    F805_1805 after idx 1 on Tail VT110X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,368 - INFO - iterative_optimizer -   [SPLIT]    F1250_2250 after idx 0 on Tail VT184X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,368 - INFO - iterative_optimizer -   [SPLIT]    F346_1346 after idx 0 on Tail VT095X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,368 - INFO - iterative_optimizer -   [SPLIT]    F425_1425 after idx 1 on Tail VT100X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,369 - INFO - iterative_optimizer -   [SPLIT]    F221_1221 after idx 0 on Tail VT013X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,369 - INFO - iterative_optimizer -   [SPLIT]    F1342_2342 after idx 0 on Tail VT236X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,369 - INFO - iterative_optimizer -   [SPLIT]    F202_1202 after idx 0 on Tail VT236X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,370 - INFO - iterative_optimizer -   [SPLIT]    F835_1835 after idx 1 on Tail VT130X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,370 - INFO - iterative_optimizer -   [SPLIT]    F1738_2738 after idx 0 on Tail VT236X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,370 - INFO - iterative_optimizer -   [SPLIT]    F965_1965 after idx 1 on Tail VT138X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,371 - INFO - iterative_optimizer -   [SPLIT]    F878_1878 after idx 0 on Tail VT100X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,371 - INFO - iterative_optimizer -   [SPLIT]    F1455_2455 after idx 0 on Tail VT130X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,371 - INFO - iterative_optimizer -   [SPLIT]    F1232_2232 after idx 0 on Tail VT130X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,372 - INFO - iterative_optimizer -   [SPLIT]    F1831_2831 after idx 0 on Tail VT036X; suffix (5 flights) deferred (depth->1)
+2026-04-10 10:10:00,372 - INFO - iterative_optimizer -   [SPLIT]    F686_1686 after idx 0 on Tail VT194X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,372 - INFO - iterative_optimizer -   [SPLIT]    F195_1195 after idx 0 on Tail VT130X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,372 - INFO - iterative_optimizer -   [SPLIT]    F1528_2528 after idx 0 on Tail VT175X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,373 - INFO - iterative_optimizer -   [SPLIT]    F340_1340 after idx 0 on Tail VT085X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,373 - INFO - iterative_optimizer -   [SPLIT]    F566_1566 after idx 0 on Tail VT042X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,373 - INFO - iterative_optimizer -   [SPLIT]    F1074_2074 after idx 0 on Tail VT085X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,374 - INFO - iterative_optimizer -   [SPLIT]    F326_1326 after idx 1 on Tail VT086X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,374 - INFO - iterative_optimizer -   [SPLIT]    F972_1972 after idx 0 on Tail VT175X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,374 - INFO - iterative_optimizer -   [SPLIT]    F1534_2534 after idx 0 on Tail VT236X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,375 - INFO - iterative_optimizer -   [SPLIT]    F1312_2312 after idx 1 on Tail VT086X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,375 - INFO - iterative_optimizer -   [SPLIT]    F711_1711 after idx 0 on Tail VT184X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,376 - INFO - iterative_optimizer -   [SPLIT]    F62_1062 after idx 0 on Tail VT036X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,376 - INFO - iterative_optimizer -   [SPLIT]    F486_1486 after idx 1 on Tail VT086X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,376 - INFO - iterative_optimizer -   [SPLIT]    F1777_2777 after idx 0 on Tail VT184X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,377 - INFO - iterative_optimizer -   [SPLIT]    F1437_2437 after idx 0 on Tail VT130X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,377 - INFO - iterative_optimizer -   [SPLIT]    F1649_2649 after idx 0 on Tail VT095X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,377 - INFO - iterative_optimizer -   [SPLIT]    F451_1451 after idx 0 on Tail VT194X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,378 - INFO - iterative_optimizer -   [SPLIT]    F188_1188 after idx 0 on Tail VT184X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,378 - INFO - iterative_optimizer -   [SPLIT]    F1995_2995 after idx 0 on Tail VT085X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,378 - INFO - iterative_optimizer -   [SPLIT]    F68_1068 after idx 0 on Tail VT096X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,378 - INFO - iterative_optimizer -   [SPLIT]    F1000_2000 after idx 1 on Tail VT086X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,380 - INFO - iterative_optimizer -   [SPLIT]    F333_1333 after idx 0 on Tail VT194X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,380 - INFO - iterative_optimizer -   [SPLIT]    F1825_2825 after idx 1 on Tail VT086X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,380 - INFO - iterative_optimizer -   [SPLIT]    F465_1465 after idx 1 on Tail VT101X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,381 - INFO - iterative_optimizer -   [SPLIT]    F49_1049 after idx 1 on Tail VT255X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,381 - INFO - iterative_optimizer -   [SPLIT]    F821_1821 after idx 0 on Tail VT024X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,382 - INFO - iterative_optimizer -   [SPLIT]    F1213_2213 after idx 0 on Tail VT130X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,382 - INFO - iterative_optimizer -   [SPLIT]    F1836_2836 after idx 0 on Tail VT236X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,382 - INFO - iterative_optimizer -   [SPLIT]    F1726_2726 after idx 0 on Tail VT130X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,383 - INFO - iterative_optimizer -   [SPLIT]    F146_1146 after idx 0 on Tail VT184X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,383 - INFO - iterative_optimizer -   [SPLIT]    F2100_3100 after idx 0 on Tail VT175X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,384 - INFO - iterative_optimizer -   [SPLIT]    F1984_2984 after idx 1 on Tail VT019X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,384 - INFO - iterative_optimizer -   [SPLIT]    F1042_2042 after idx 0 on Tail VT083X; suffix (2 flights) deferred (depth->1)
+2026-04-10 10:10:00,384 - INFO - iterative_optimizer -   [SPLIT]    F1854_2854 after idx 1 on Tail VT101X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,385 - INFO - iterative_optimizer -   [SPLIT]    F1263_2263 after idx 0 on Tail VT175X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,385 - INFO - iterative_optimizer -   [SPLIT]    F614_1614 after idx 1 on Tail VT101X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,385 - INFO - iterative_optimizer -   [SPLIT]    F1288_2288 after idx 1 on Tail VT101X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,386 - INFO - iterative_optimizer -   [SPLIT]    F1508_2508 after idx 1 on Tail VT133X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,386 - INFO - iterative_optimizer -   [SPLIT]    F1318_2318 after idx 1 on Tail VT133X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,386 - INFO - iterative_optimizer -   [SPLIT]    F793_1793 after idx 0 on Tail VT085X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,386 - INFO - iterative_optimizer -   [SPLIT]    F1631_2631 after idx 1 on Tail VT126X; suffix (3 flights) deferred (depth->1)
+2026-04-10 10:10:00,387 - INFO - iterative_optimizer -   [SPLIT]    F1413_2413 after idx 1 on Tail VT101X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,387 - INFO - iterative_optimizer -   [SPLIT]    F2081_3081 after idx 0 on Tail VT236X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,387 - INFO - iterative_optimizer -   [SPLIT]    F438_1438 after idx 0 on Tail VT175X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,388 - INFO - iterative_optimizer -   [SPLIT]    F1190_2190 after idx 0 on Tail VT130X; suffix (4 flights) deferred (depth->1)
+2026-04-10 10:10:00,388 - INFO - iterative_optimizer - Iteration 1 complete | stuck=38 | spare_assigned=0 | deferred_suffixes=82 | next_pool=120
+2026-04-10 10:10:00,388 - INFO - iterative_optimizer - --- Iteration 2 | orphan chains: 120 ---
+2026-04-10 10:10:00,420 - INFO - iterative_optimizer -   [APPEND]   F160_1160 -> tail-end of Tail VT081X (depth=1)
+2026-04-10 10:10:00,478 - INFO - iterative_optimizer -   [SPLIT]    F993_1993 after idx 1 on Tail VT190X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,479 - INFO - iterative_optimizer -   [SPLIT]    F2093_3093 after idx 0 on Tail VT137X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,480 - INFO - iterative_optimizer -   [SPLIT]    F952_1952 after idx 0 on Tail VT057X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,480 - INFO - iterative_optimizer -   [SPLIT]    F241_1241 after idx 0 on Tail VT178X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,480 - INFO - iterative_optimizer -   [SPLIT]    F1432_2432 after idx 0 on Tail VT143X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,481 - INFO - iterative_optimizer -   [SPLIT]    F153_1153 after idx 0 on Tail VT085X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,481 - INFO - iterative_optimizer -   [SPLIT]    F573_1573 after idx 0 on Tail VT057X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,482 - INFO - iterative_optimizer -   [SPLIT]    F591_1591 after idx 1 on Tail VT228X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,482 - INFO - iterative_optimizer -   [SPLIT]    F1067_2067 after idx 0 on Tail VT001X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,482 - INFO - iterative_optimizer -   [SPLIT]    F560_1560 after idx 0 on Tail VT083X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,483 - INFO - iterative_optimizer -   [SPLIT]    F1781_2781 after idx 0 on Tail VT137X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,483 - INFO - iterative_optimizer -   [SPLIT]    F1424_2424 after idx 0 on Tail VT080X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,483 - INFO - iterative_optimizer -   [SPLIT]    F1943_2943 after idx 1 on Tail VT190X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,484 - INFO - iterative_optimizer -   [SPLIT]    F1384_2384 after idx 1 on Tail VT190X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,484 - INFO - iterative_optimizer -   [SPLIT]    F1017_2017 after idx 0 on Tail VT052X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,484 - INFO - iterative_optimizer -   [SPLIT]    F1342_2342 after idx 0 on Tail VT070X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,485 - INFO - iterative_optimizer -   [SPLIT]    F1068_2068 after idx 0 on Tail VT065X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,485 - INFO - iterative_optimizer -   [SPLIT]    F202_1202 after idx 0 on Tail VT070X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,485 - INFO - iterative_optimizer -   [SPLIT]    F420_1420 after idx 1 on Tail VT080X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,486 - INFO - iterative_optimizer -   [SPLIT]    F1455_2455 after idx 0 on Tail VT046X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,486 - INFO - iterative_optimizer -   [SPLIT]    F1306_2306 after idx 0 on Tail VT194X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,486 - INFO - iterative_optimizer -   [SPLIT]    F1232_2232 after idx 0 on Tail VT046X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,487 - INFO - iterative_optimizer -   [SPLIT]    F788_1788 after idx 0 on Tail VT042X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,487 - INFO - iterative_optimizer -   [SPLIT]    F748_1748 after idx 1 on Tail VT036X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,488 - INFO - iterative_optimizer -   [SPLIT]    F1528_2528 after idx 1 on Tail VT080X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,488 - INFO - iterative_optimizer -   [SPLIT]    F1738_2738 after idx 0 on Tail VT070X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,488 - INFO - iterative_optimizer -   [SPLIT]    F1250_2250 after idx 0 on Tail VT093X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,488 - INFO - iterative_optimizer -   [SPLIT]    F1831_2831 after idx 0 on Tail VT036X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,489 - INFO - iterative_optimizer -   [SPLIT]    F195_1195 after idx 0 on Tail VT046X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,489 - INFO - iterative_optimizer -   [SPLIT]    F346_1346 after idx 0 on Tail VT108X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,489 - INFO - iterative_optimizer -   [SPLIT]    F686_1686 after idx 0 on Tail VT194X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,491 - INFO - iterative_optimizer -   [SPLIT]    F1444_2444 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,491 - INFO - iterative_optimizer -   [SPLIT]    F693_1693 after idx 1 on Tail VT019X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,491 - INFO - iterative_optimizer -   [SPLIT]    F1438_2438 after idx 0 on Tail VT108X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,492 - INFO - iterative_optimizer -   [SPLIT]    F1226_2226 after idx 0 on Tail VT137X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,492 - INFO - iterative_optimizer -   [SPLIT]    F863_1863 after idx 0 on Tail VT065X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,492 - INFO - iterative_optimizer -   [SPLIT]    F457_1457 after idx 0 on Tail VT057X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,493 - INFO - iterative_optimizer -   [SPLIT]    F20_1020 after idx 1 on Tail VT056X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,493 - INFO - iterative_optimizer -   [SPLIT]    F1533_2533 after idx 0 on Tail VT148X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,493 - INFO - iterative_optimizer -   [SPLIT]    F345_1345 after idx 0 on Tail VT083X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,494 - INFO - iterative_optimizer -   [SPLIT]    F1751_2751 after idx 0 on Tail VT106X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,494 - INFO - iterative_optimizer -   [SPLIT]    F540_1540 after idx 0 on Tail VT143X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,494 - INFO - iterative_optimizer -   [SPLIT]    F474_1474 after idx 0 on Tail VT021X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,494 - INFO - iterative_optimizer -   [SPLIT]    F187_1187 after idx 0 on Tail VT106X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,495 - INFO - iterative_optimizer -   [SPLIT]    F636_1636 after idx 0 on Tail VT178X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,495 - INFO - iterative_optimizer -   [SPLIT]    F1041_2041 after idx 0 on Tail VT194X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,495 - INFO - iterative_optimizer -   [SPLIT]    F1054_2054 after idx 0 on Tail VT093X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,496 - INFO - iterative_optimizer -   [SPLIT]    F798_1798 after idx 0 on Tail VT108X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,496 - INFO - iterative_optimizer -   [SPLIT]    F371_1371 after idx 0 on Tail VT070X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,497 - INFO - iterative_optimizer -   [SPLIT]    F552_1552 after idx 0 on Tail VT086X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,497 - INFO - iterative_optimizer -   [SPLIT]    F1183_2183 after idx 0 on Tail VT046X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,497 - INFO - iterative_optimizer -   [SPLIT]    F340_1340 after idx 0 on Tail VT085X; suffix (2 flights) deferred (depth->2)
+2026-04-10 10:10:00,497 - INFO - iterative_optimizer -   [SPLIT]    F326_1326 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,498 - INFO - iterative_optimizer -   [SPLIT]    F1312_2312 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,498 - INFO - iterative_optimizer -   [SPLIT]    F711_1711 after idx 0 on Tail VT093X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,498 - INFO - iterative_optimizer -   [SPLIT]    F1777_2777 after idx 0 on Tail VT093X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,499 - INFO - iterative_optimizer -   [SPLIT]    F1074_2074 after idx 0 on Tail VT085X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,499 - INFO - iterative_optimizer -   [SPLIT]    F486_1486 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,499 - INFO - iterative_optimizer -   [SPLIT]    F451_1451 after idx 0 on Tail VT194X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,500 - INFO - iterative_optimizer -   [SPLIT]    F1000_2000 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,500 - INFO - iterative_optimizer -   [SPLIT]    F1437_2437 after idx 0 on Tail VT046X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,500 - INFO - iterative_optimizer -   [SPLIT]    F1534_2534 after idx 1 on Tail VT148X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,500 - INFO - iterative_optimizer -   [SPLIT]    F1213_2213 after idx 0 on Tail VT046X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,501 - INFO - iterative_optimizer -   [SPLIT]    F188_1188 after idx 0 on Tail VT093X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,501 - INFO - iterative_optimizer -   [SPLIT]    F972_1972 after idx 1 on Tail VT080X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,501 - INFO - iterative_optimizer -   [SPLIT]    F465_1465 after idx 1 on Tail VT056X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,502 - INFO - iterative_optimizer -   [SPLIT]    F2100_3100 after idx 1 on Tail VT080X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,502 - INFO - iterative_optimizer -   [SPLIT]    F1854_2854 after idx 1 on Tail VT056X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,502 - INFO - iterative_optimizer -   [SPLIT]    F614_1614 after idx 1 on Tail VT056X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,503 - INFO - iterative_optimizer -   [SPLIT]    F1508_2508 after idx 1 on Tail VT083X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,503 - INFO - iterative_optimizer -   [SPLIT]    F1995_2995 after idx 0 on Tail VT085X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,503 - INFO - iterative_optimizer -   [SPLIT]    F1288_2288 after idx 1 on Tail VT056X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,504 - INFO - iterative_optimizer -   [SPLIT]    F1836_2836 after idx 1 on Tail VT148X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,504 - INFO - iterative_optimizer -   [SPLIT]    F1263_2263 after idx 1 on Tail VT080X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,504 - INFO - iterative_optimizer -   [SPLIT]    F1726_2726 after idx 0 on Tail VT046X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,505 - INFO - iterative_optimizer -   [SPLIT]    F376_1376 after idx 0 on Tail VT046X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,505 - INFO - iterative_optimizer -   [SPLIT]    F1354_2354 after idx 0 on Tail VT080X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,506 - INFO - iterative_optimizer -   [SPLIT]    F2092_3092 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->2)
+2026-04-10 10:10:00,506 - INFO - iterative_optimizer -   [SPLIT]    F904_1904 after idx 0 on Tail VT083X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,506 - INFO - iterative_optimizer -   [SPLIT]    F1489_2489 after idx 0 on Tail VT194X; suffix (4 flights) deferred (depth->2)
+2026-04-10 10:10:00,507 - INFO - iterative_optimizer -   [SPLIT]    F1711_2711 after idx 0 on Tail VT056X; suffix (5 flights) deferred (depth->2)
+2026-04-10 10:10:00,507 - INFO - iterative_optimizer - Iteration 2 complete | stuck=38 | spare_assigned=0 | deferred_suffixes=81 | next_pool=119
+2026-04-10 10:10:00,507 - INFO - iterative_optimizer - --- Iteration 3 | orphan chains: 119 ---
+2026-04-10 10:10:00,535 - INFO - iterative_optimizer -   [APPEND]   F1855_2855 -> tail-end of Tail VT010X (depth=2)
+2026-04-10 10:10:00,595 - INFO - iterative_optimizer -   [SPLIT]    F952_1952 after idx 0 on Tail VT057X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,595 - INFO - iterative_optimizer -   [SPLIT]    F2093_3093 after idx 1 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,596 - INFO - iterative_optimizer -   [SPLIT]    F993_1993 after idx 0 on Tail VT079X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,596 - INFO - iterative_optimizer -   [SPLIT]    F1706_2706 after idx 1 on Tail VT265X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,597 - INFO - iterative_optimizer -   [SPLIT]    F573_1573 after idx 0 on Tail VT057X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,597 - INFO - iterative_optimizer -   [SPLIT]    F560_1560 after idx 0 on Tail VT129X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,597 - INFO - iterative_optimizer -   [SPLIT]    F1432_2432 after idx 0 on Tail VT143X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,598 - INFO - iterative_optimizer -   [SPLIT]    F241_1241 after idx 0 on Tail VT033X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,598 - INFO - iterative_optimizer -   [SPLIT]    F153_1153 after idx 0 on Tail VT226X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,599 - INFO - iterative_optimizer -   [SPLIT]    F110_1110 after idx 1 on Tail VT255X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,599 - INFO - iterative_optimizer -   [SPLIT]    F1943_2943 after idx 0 on Tail VT079X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,599 - INFO - iterative_optimizer -   [SPLIT]    F1342_2342 after idx 1 on Tail VT108X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,599 - INFO - iterative_optimizer -   [SPLIT]    F1455_2455 after idx 0 on Tail VT046X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,600 - INFO - iterative_optimizer -   [SPLIT]    F1621_2621 after idx 0 on Tail VT088X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,600 - INFO - iterative_optimizer -   [SPLIT]    F420_1420 after idx 0 on Tail VT143X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,600 - INFO - iterative_optimizer -   [SPLIT]    F202_1202 after idx 1 on Tail VT108X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,601 - INFO - iterative_optimizer -   [SPLIT]    F1232_2232 after idx 0 on Tail VT046X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,601 - INFO - iterative_optimizer -   [SPLIT]    F1306_2306 after idx 0 on Tail VT201X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,601 - INFO - iterative_optimizer -   [SPLIT]    F346_1346 after idx 0 on Tail VT108X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,602 - INFO - iterative_optimizer -   [SPLIT]    F1781_2781 after idx 1 on Tail VT128X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,602 - INFO - iterative_optimizer -   [SPLIT]    F1068_2068 after idx 0 on Tail VT065X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,602 - INFO - iterative_optimizer -   [SPLIT]    F686_1686 after idx 0 on Tail VT201X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,602 - INFO - iterative_optimizer -   [SPLIT]    F1250_2250 after idx 1 on Tail VT106X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,603 - INFO - iterative_optimizer -   [SPLIT]    F1438_2438 after idx 0 on Tail VT108X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,603 - INFO - iterative_optimizer -   [SPLIT]    F1738_2738 after idx 0 on Tail VT070X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,603 - INFO - iterative_optimizer -   [SPLIT]    F195_1195 after idx 0 on Tail VT046X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,603 - INFO - iterative_optimizer -   [SPLIT]    F1115_2115 after idx 0 on Tail VT070X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,605 - INFO - iterative_optimizer -   [SPLIT]    F1528_2528 after idx 0 on Tail VT143X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,605 - INFO - iterative_optimizer -   [SPLIT]    F1678_2678 after idx 0 on Tail VT108X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,605 - INFO - iterative_optimizer -   [SPLIT]    F1444_2444 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,605 - INFO - iterative_optimizer -   [SPLIT]    F985_1985 after idx 1 on Tail VT117X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,605 - INFO - iterative_optimizer -   [SPLIT]    F1608_2608 after idx 0 on Tail VT033X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,606 - INFO - iterative_optimizer -   [SPLIT]    F1824_2824 after idx 0 on Tail VT143X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,606 - INFO - iterative_optimizer -   [SPLIT]    F793_1793 after idx 0 on Tail VT226X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,607 - INFO - iterative_optimizer -   [SPLIT]    F1042_2042 after idx 0 on Tail VT129X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,607 - INFO - iterative_optimizer -   [SPLIT]    F314_1314 after idx 0 on Tail VT033X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,607 - INFO - iterative_optimizer -   [SPLIT]    F333_1333 after idx 1 on Tail VT033X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,607 - INFO - iterative_optimizer -   [SPLIT]    F566_1566 after idx 0 on Tail VT042X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,608 - INFO - iterative_optimizer -   [SPLIT]    F716_1716 after idx 0 on Tail VT168X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,608 - INFO - iterative_optimizer -   [SPLIT]    F62_1062 after idx 0 on Tail VT009X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,608 - INFO - iterative_optimizer -   [SPLIT]    F827_1827 after idx 0 on Tail VT108X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,609 - INFO - iterative_optimizer -   [SPLIT]    F1613_2613 after idx 0 on Tail VT128X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,609 - INFO - iterative_optimizer -   [SPLIT]    F1984_2984 after idx 1 on Tail VT091X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,609 - INFO - iterative_optimizer -   [SPLIT]    F841_1841 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,609 - INFO - iterative_optimizer -   [SPLIT]    F1138_2138 after idx 0 on Tail VT079X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,611 - INFO - iterative_optimizer -   [SPLIT]    F234_1234 after idx 0 on Tail VT106X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,611 - INFO - iterative_optimizer -   [SPLIT]    F1751_2751 after idx 0 on Tail VT106X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,611 - INFO - iterative_optimizer -   [SPLIT]    F722_1722 after idx 0 on Tail VT088X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,612 - INFO - iterative_optimizer -   [SPLIT]    F326_1326 after idx 1 on Tail VT143X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,612 - INFO - iterative_optimizer -   [SPLIT]    F1054_2054 after idx 0 on Tail VT168X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,612 - INFO - iterative_optimizer -   [SPLIT]    F711_1711 after idx 0 on Tail VT168X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,612 - INFO - iterative_optimizer -   [SPLIT]    F340_1340 after idx 0 on Tail VT226X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,613 - INFO - iterative_optimizer -   [SPLIT]    F1312_2312 after idx 1 on Tail VT143X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,613 - INFO - iterative_optimizer -   [SPLIT]    F1041_2041 after idx 0 on Tail VT201X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,613 - INFO - iterative_optimizer -   [SPLIT]    F486_1486 after idx 1 on Tail VT143X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,614 - INFO - iterative_optimizer -   [SPLIT]    F1183_2183 after idx 0 on Tail VT046X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,614 - INFO - iterative_optimizer -   [SPLIT]    F1437_2437 after idx 0 on Tail VT046X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,614 - INFO - iterative_optimizer -   [SPLIT]    F1777_2777 after idx 0 on Tail VT168X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,615 - INFO - iterative_optimizer -   [SPLIT]    F20_1020 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,615 - INFO - iterative_optimizer -   [SPLIT]    F972_1972 after idx 0 on Tail VT143X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,615 - INFO - iterative_optimizer -   [SPLIT]    F465_1465 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,615 - INFO - iterative_optimizer -   [SPLIT]    F1854_2854 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,615 - INFO - iterative_optimizer -   [SPLIT]    F1074_2074 after idx 0 on Tail VT226X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,617 - INFO - iterative_optimizer -   [SPLIT]    F614_1614 after idx 0 on Tail VT128X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,617 - INFO - iterative_optimizer -   [SPLIT]    F1534_2534 after idx 0 on Tail VT070X; suffix (3 flights) deferred (depth->3)
+2026-04-10 10:10:00,617 - INFO - iterative_optimizer -   [SPLIT]    F2100_3100 after idx 0 on Tail VT143X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,618 - INFO - iterative_optimizer -   [SPLIT]    F1213_2213 after idx 0 on Tail VT046X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,618 - INFO - iterative_optimizer -   [SPLIT]    F1726_2726 after idx 0 on Tail VT046X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,618 - INFO - iterative_optimizer -   [SPLIT]    F451_1451 after idx 1 on Tail VT033X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,619 - INFO - iterative_optimizer -   [SPLIT]    F1570_2570 after idx 0 on Tail VT057X; suffix (2 flights) deferred (depth->3)
+2026-04-10 10:10:00,619 - INFO - iterative_optimizer -   [SPLIT]    F104_1104 after idx 0 on Tail VT046X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,619 - INFO - iterative_optimizer -   [SPLIT]    F1085_2085 after idx 0 on Tail VT194X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,620 - INFO - iterative_optimizer -   [SPLIT]    F413_1413 after idx 0 on Tail VT070X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,620 - INFO - iterative_optimizer -   [SPLIT]    F577_1577 after idx 0 on Tail VT060X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,620 - INFO - iterative_optimizer -   [SPLIT]    F1583_2583 after idx 0 on Tail VT046X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,621 - INFO - iterative_optimizer -   [SPLIT]    F325_1325 after idx 0 on Tail VT021X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,621 - INFO - iterative_optimizer -   [SPLIT]    F485_1485 after idx 0 on Tail VT017X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,621 - INFO - iterative_optimizer -   [SPLIT]    F1424_2424 after idx 0 on Tail VT033X; suffix (5 flights) deferred (depth->3)
+2026-04-10 10:10:00,622 - INFO - iterative_optimizer -   [SPLIT]    F345_1345 after idx 0 on Tail VT129X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,622 - INFO - iterative_optimizer -   [SPLIT]    F1551_2551 after idx 0 on Tail VT168X; suffix (4 flights) deferred (depth->3)
+2026-04-10 10:10:00,622 - INFO - iterative_optimizer - Iteration 3 complete | stuck=38 | spare_assigned=0 | deferred_suffixes=80 | next_pool=118
+2026-04-10 10:10:00,622 - INFO - iterative_optimizer - --- Iteration 4 | orphan chains: 118 ---
+2026-04-10 10:10:00,655 - INFO - iterative_optimizer -   [APPEND]   F524_1524 -> tail-end of Tail VT242X (depth=3)
+2026-04-10 10:10:00,710 - WARNING - iterative_optimizer -   [SPARE]    F229_1229 (2 flights) -> new tail SPARE_001 (split cap reached, OCC review required)
+2026-04-10 10:10:00,711 - WARNING - iterative_optimizer -   [SPARE]    F952_1952 (2 flights) -> new tail SPARE_002 (split cap reached, OCC review required)
+2026-04-10 10:10:00,711 - WARNING - iterative_optimizer -   [SPARE]    F993_1993 (2 flights) -> new tail SPARE_003 (split cap reached, OCC review required)
+2026-04-10 10:10:00,712 - WARNING - iterative_optimizer -   [SPARE]    F1432_2432 (2 flights) -> new tail SPARE_004 (split cap reached, OCC review required)
+2026-04-10 10:10:00,712 - WARNING - iterative_optimizer -   [SPARE]    F2093_3093 (2 flights) -> new tail SPARE_005 (split cap reached, OCC review required)
+2026-04-10 10:10:00,712 - WARNING - iterative_optimizer -   [SPARE]    F241_1241 (2 flights) -> new tail SPARE_006 (split cap reached, OCC review required)
+2026-04-10 10:10:00,713 - WARNING - iterative_optimizer -   [SPARE]    F153_1153 (2 flights) -> new tail SPARE_007 (split cap reached, OCC review required)
+2026-04-10 10:10:00,713 - WARNING - iterative_optimizer -   [SPARE]    F560_1560 (2 flights) -> new tail SPARE_008 (split cap reached, OCC review required)
+2026-04-10 10:10:00,713 - WARNING - iterative_optimizer -   [SPARE]    F573_1573 (2 flights) -> new tail SPARE_009 (split cap reached, OCC review required)
+2026-04-10 10:10:00,714 - WARNING - iterative_optimizer -   [SPARE]    F2_1002 (3 flights) -> new tail SPARE_010 (split cap reached, OCC review required)
+2026-04-10 10:10:00,714 - WARNING - iterative_optimizer -   [SPARE]    F1342_2342 (3 flights) -> new tail SPARE_011 (split cap reached, OCC review required)
+2026-04-10 10:10:00,714 - WARNING - iterative_optimizer -   [SPARE]    F1455_2455 (3 flights) -> new tail SPARE_012 (split cap reached, OCC review required)
+2026-04-10 10:10:00,715 - WARNING - iterative_optimizer -   [SPARE]    F1306_2306 (3 flights) -> new tail SPARE_013 (split cap reached, OCC review required)
+2026-04-10 10:10:00,715 - WARNING - iterative_optimizer -   [SPARE]    F346_1346 (3 flights) -> new tail SPARE_014 (split cap reached, OCC review required)
+2026-04-10 10:10:00,715 - WARNING - iterative_optimizer -   [SPARE]    F1232_2232 (3 flights) -> new tail SPARE_015 (split cap reached, OCC review required)
+2026-04-10 10:10:00,715 - WARNING - iterative_optimizer -   [SPARE]    F1738_2738 (3 flights) -> new tail SPARE_016 (split cap reached, OCC review required)
+2026-04-10 10:10:00,715 - WARNING - iterative_optimizer -   [SPARE]    F420_1420 (3 flights) -> new tail SPARE_017 (split cap reached, OCC review required)
+2026-04-10 10:10:00,717 - WARNING - iterative_optimizer -   [SPARE]    F1438_2438 (3 flights) -> new tail SPARE_018 (split cap reached, OCC review required)
+2026-04-10 10:10:00,717 - WARNING - iterative_optimizer -   [SPARE]    F579_1579 (3 flights) -> new tail SPARE_019 (split cap reached, OCC review required)
+2026-04-10 10:10:00,717 - WARNING - iterative_optimizer -   [SPARE]    F1528_2528 (3 flights) -> new tail SPARE_020 (split cap reached, OCC review required)
+2026-04-10 10:10:00,717 - WARNING - iterative_optimizer -   [SPARE]    F94_1094 (3 flights) -> new tail SPARE_021 (split cap reached, OCC review required)
+2026-04-10 10:10:00,718 - WARNING - iterative_optimizer -   [SPARE]    F788_1788 (3 flights) -> new tail SPARE_022 (split cap reached, OCC review required)
+2026-04-10 10:10:00,718 - WARNING - iterative_optimizer -   [SPARE]    F1678_2678 (3 flights) -> new tail SPARE_023 (split cap reached, OCC review required)
+2026-04-10 10:10:00,718 - WARNING - iterative_optimizer -   [SPARE]    F1444_2444 (3 flights) -> new tail SPARE_024 (split cap reached, OCC review required)
+2026-04-10 10:10:00,719 - WARNING - iterative_optimizer -   [SPARE]    F1923_2923 (3 flights) -> new tail SPARE_025 (split cap reached, OCC review required)
+2026-04-10 10:10:00,719 - WARNING - iterative_optimizer -   [SPARE]    F1943_2943 (3 flights) -> new tail SPARE_026 (split cap reached, OCC review required)
+2026-04-10 10:10:00,719 - WARNING - iterative_optimizer -   [SPARE]    F1621_2621 (3 flights) -> new tail SPARE_027 (split cap reached, OCC review required)
+2026-04-10 10:10:00,719 - WARNING - iterative_optimizer -   [SPARE]    F1778_2778 (3 flights) -> new tail SPARE_028 (split cap reached, OCC review required)
+2026-04-10 10:10:00,720 - WARNING - iterative_optimizer -   [SPARE]    F686_1686 (3 flights) -> new tail SPARE_029 (split cap reached, OCC review required)
+2026-04-10 10:10:00,720 - WARNING - iterative_optimizer -   [SPARE]    F195_1195 (3 flights) -> new tail SPARE_030 (split cap reached, OCC review required)
+2026-04-10 10:10:00,720 - WARNING - iterative_optimizer -   [SPARE]    F1115_2115 (3 flights) -> new tail SPARE_031 (split cap reached, OCC review required)
+2026-04-10 10:10:00,720 - WARNING - iterative_optimizer -   [SPARE]    F457_1457 (4 flights) -> new tail SPARE_032 (split cap reached, OCC review required)
+2026-04-10 10:10:00,721 - WARNING - iterative_optimizer -   [SPARE]    F1522_2522 (4 flights) -> new tail SPARE_033 (split cap reached, OCC review required)
+2026-04-10 10:10:00,721 - WARNING - iterative_optimizer -   [SPARE]    F1471_2471 (4 flights) -> new tail SPARE_034 (split cap reached, OCC review required)
+2026-04-10 10:10:00,722 - WARNING - iterative_optimizer -   [SPARE]    F339_1339 (4 flights) -> new tail SPARE_035 (split cap reached, OCC review required)
+2026-04-10 10:10:00,722 - WARNING - iterative_optimizer -   [SPARE]    F540_1540 (4 flights) -> new tail SPARE_036 (split cap reached, OCC review required)
+2026-04-10 10:10:00,722 - WARNING - iterative_optimizer -   [SPARE]    F1527_2527 (4 flights) -> new tail SPARE_037 (split cap reached, OCC review required)
+2026-04-10 10:10:00,723 - WARNING - iterative_optimizer -   [SPARE]    F49_1049 (4 flights) -> new tail SPARE_038 (split cap reached, OCC review required)
+2026-04-10 10:10:00,723 - WARNING - iterative_optimizer -   [SPARE]    F1000_2000 (4 flights) -> new tail SPARE_039 (split cap reached, OCC review required)
+2026-04-10 10:10:00,723 - WARNING - iterative_optimizer -   [SPARE]    F158_1158 (4 flights) -> new tail SPARE_040 (split cap reached, OCC review required)
+2026-04-10 10:10:00,723 - WARNING - iterative_optimizer -   [SPARE]    F798_1798 (4 flights) -> new tail SPARE_041 (split cap reached, OCC review required)
+2026-04-10 10:10:00,724 - WARNING - iterative_optimizer -   [SPARE]    F863_1863 (4 flights) -> new tail SPARE_042 (split cap reached, OCC review required)
+2026-04-10 10:10:00,724 - WARNING - iterative_optimizer -   [SPARE]    F371_1371 (4 flights) -> new tail SPARE_043 (split cap reached, OCC review required)
+2026-04-10 10:10:00,724 - WARNING - iterative_optimizer -   [SPARE]    F2092_3092 (4 flights) -> new tail SPARE_044 (split cap reached, OCC review required)
+2026-04-10 10:10:00,724 - WARNING - iterative_optimizer -   [SPARE]    F1608_2608 (4 flights) -> new tail SPARE_045 (split cap reached, OCC review required)
+2026-04-10 10:10:00,726 - WARNING - iterative_optimizer -   [SPARE]    F1256_2256 (4 flights) -> new tail SPARE_046 (split cap reached, OCC review required)
+2026-04-10 10:10:00,726 - WARNING - iterative_optimizer -   [SPARE]    F1613_2613 (4 flights) -> new tail SPARE_047 (split cap reached, OCC review required)
+2026-04-10 10:10:00,726 - WARNING - iterative_optimizer -   [SPARE]    F187_1187 (4 flights) -> new tail SPARE_048 (split cap reached, OCC review required)
+2026-04-10 10:10:00,726 - WARNING - iterative_optimizer -   [SPARE]    F234_1234 (4 flights) -> new tail SPARE_049 (split cap reached, OCC review required)
+2026-04-10 10:10:00,727 - WARNING - iterative_optimizer -   [SPARE]    F716_1716 (4 flights) -> new tail SPARE_050 (split cap reached, OCC review required)
+2026-04-10 10:10:00,727 - WARNING - iterative_optimizer -   [SPARE]    F1054_2054 (4 flights) -> new tail SPARE_051 (split cap reached, OCC review required)
+2026-04-10 10:10:00,727 - WARNING - iterative_optimizer -   [SPARE]    F793_1793 (4 flights) -> new tail SPARE_052 (split cap reached, OCC review required)
+2026-04-10 10:10:00,728 - WARNING - iterative_optimizer -   [SPARE]    F326_1326 (4 flights) -> new tail SPARE_053 (split cap reached, OCC review required)
+2026-04-10 10:10:00,728 - WARNING - iterative_optimizer -   [SPARE]    F1312_2312 (4 flights) -> new tail SPARE_054 (split cap reached, OCC review required)
+2026-04-10 10:10:00,728 - WARNING - iterative_optimizer -   [SPARE]    F1183_2183 (4 flights) -> new tail SPARE_055 (split cap reached, OCC review required)
+2026-04-10 10:10:00,728 - WARNING - iterative_optimizer -   [SPARE]    F711_1711 (4 flights) -> new tail SPARE_056 (split cap reached, OCC review required)
+2026-04-10 10:10:00,729 - WARNING - iterative_optimizer -   [SPARE]    F841_1841 (4 flights) -> new tail SPARE_057 (split cap reached, OCC review required)
+2026-04-10 10:10:00,729 - WARNING - iterative_optimizer -   [SPARE]    F20_1020 (4 flights) -> new tail SPARE_058 (split cap reached, OCC review required)
+2026-04-10 10:10:00,729 - WARNING - iterative_optimizer -   [SPARE]    F465_1465 (4 flights) -> new tail SPARE_059 (split cap reached, OCC review required)
+2026-04-10 10:10:00,729 - WARNING - iterative_optimizer -   [SPARE]    F340_1340 (4 flights) -> new tail SPARE_060 (split cap reached, OCC review required)
+2026-04-10 10:10:00,730 - WARNING - iterative_optimizer -   [SPARE]    F1854_2854 (4 flights) -> new tail SPARE_061 (split cap reached, OCC review required)
+2026-04-10 10:10:00,730 - WARNING - iterative_optimizer -   [SPARE]    F972_1972 (4 flights) -> new tail SPARE_062 (split cap reached, OCC review required)
+2026-04-10 10:10:00,730 - WARNING - iterative_optimizer -   [SPARE]    F1437_2437 (4 flights) -> new tail SPARE_063 (split cap reached, OCC review required)
+2026-04-10 10:10:00,731 - WARNING - iterative_optimizer -   [SPARE]    F1213_2213 (4 flights) -> new tail SPARE_064 (split cap reached, OCC review required)
+2026-04-10 10:10:00,731 - WARNING - iterative_optimizer -   [SPARE]    F333_1333 (4 flights) -> new tail SPARE_065 (split cap reached, OCC review required)
+2026-04-10 10:10:00,731 - WARNING - iterative_optimizer -   [SPARE]    F1726_2726 (4 flights) -> new tail SPARE_066 (split cap reached, OCC review required)
+2026-04-10 10:10:00,732 - WARNING - iterative_optimizer -   [SPARE]    F1534_2534 (4 flights) -> new tail SPARE_067 (split cap reached, OCC review required)
+2026-04-10 10:10:00,732 - WARNING - iterative_optimizer -   [SPARE]    F474_1474 (4 flights) -> new tail SPARE_068 (split cap reached, OCC review required)
+2026-04-10 10:10:00,732 - WARNING - iterative_optimizer -   [SPARE]    F1042_2042 (4 flights) -> new tail SPARE_069 (split cap reached, OCC review required)
+2026-04-10 10:10:00,733 - WARNING - iterative_optimizer -   [SPARE]    F1777_2777 (4 flights) -> new tail SPARE_070 (split cap reached, OCC review required)
+2026-04-10 10:10:00,733 - WARNING - iterative_optimizer -   [SPARE]    F834_1834 (5 flights) -> new tail SPARE_071 (split cap reached, OCC review required)
+2026-04-10 10:10:00,733 - WARNING - iterative_optimizer -   [SPARE]    F376_1376 (5 flights) -> new tail SPARE_072 (split cap reached, OCC review required)
+2026-04-10 10:10:00,733 - WARNING - iterative_optimizer -   [SPARE]    F984_1984 (5 flights) -> new tail SPARE_073 (split cap reached, OCC review required)
+2026-04-10 10:10:00,734 - WARNING - iterative_optimizer -   [SPARE]    F1824_2824 (5 flights) -> new tail SPARE_074 (split cap reached, OCC review required)
+2026-04-10 10:10:00,734 - WARNING - iterative_optimizer -   [SPARE]    F1489_2489 (5 flights) -> new tail SPARE_075 (split cap reached, OCC review required)
+2026-04-10 10:10:00,734 - WARNING - iterative_optimizer -   [SPARE]    F1756_2756 (5 flights) -> new tail SPARE_076 (split cap reached, OCC review required)
+2026-04-10 10:10:00,734 - WARNING - iterative_optimizer -   [SPARE]    F104_1104 (5 flights) -> new tail SPARE_077 (split cap reached, OCC review required)
+2026-04-10 10:10:00,736 - WARNING - iterative_optimizer -   [SPARE]    F480_1480 (5 flights) -> new tail SPARE_078 (split cap reached, OCC review required)
+2026-04-10 10:10:00,736 - WARNING - iterative_optimizer -   [SPARE]    F314_1314 (5 flights) -> new tail SPARE_079 (split cap reached, OCC review required)
+2026-04-10 10:10:00,736 - INFO - iterative_optimizer - Iteration 4 complete | stuck=38 | spare_assigned=79 | deferred_suffixes=0 | next_pool=38
+2026-04-10 10:10:00,737 - INFO - iterative_optimizer - --- Iteration 5 | orphan chains: 38 ---
+2026-04-10 10:10:00,749 - INFO - iterative_optimizer -   [PREPEND]  F1889_2889 -> tail-start of Tail SPARE_018 (depth=0)
+2026-04-10 10:10:00,757 - INFO - iterative_optimizer -   [PREPEND]  F1876_2876 -> tail-start of Tail SPARE_027 (depth=0)
+2026-04-10 10:10:00,784 - INFO - iterative_optimizer - Iteration 5 complete | stuck=36 | spare_assigned=0 | deferred_suffixes=0 | next_pool=36
+2026-04-10 10:10:00,786 - WARNING - iterative_optimizer - LNS ended with 36 chains (108 flights) forced to spare tails.
+2026-04-10 10:10:00,787 - INFO - iterative_optimizer - Fleet summary: 350 physical tails + 115 spare tails = 465 total.
+2026-04-10 10:10:00,788 - INFO - main - Final Step: Exporting schedule...
+2026-04-10 10:10:00,788 - INFO - exporter - Translating math variables to operational schedule format...
+2026-04-10 10:10:00,789 - INFO - exporter - Running post-pipeline schedule validator...
+2026-04-10 10:10:00,815 - ERROR - exporter - SCHEDULE VALIDATION FAILED — 420 violation(s) found:
+2026-04-10 10:10:00,815 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT077X: F219_1219 is WIDE but F792_1792 is NARROW
+2026-04-10 10:10:00,815 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT078X: F1304_2304 is NARROW but F1983_2983 is WIDE
+2026-04-10 10:10:00,817 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT078X: F69_1069 is WIDE but F416_1416 is NARROW
+2026-04-10 10:10:00,817 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT240X: F1725_2725 is NARROW but F2063_3063 is WIDE
+2026-04-10 10:10:00,817 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT240X: F2063_3063 is WIDE but F837_1837 is NARROW
+2026-04-10 10:10:00,817 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT241X: F1799_2799 is NARROW but F565_1565 is WIDE
+2026-04-10 10:10:00,818 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT241X: F986_1986 is WIDE but F1931_2931 is NARROW
+2026-04-10 10:10:00,818 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT001X: F1067_2067 is WIDE but F171_1171 is NARROW
+2026-04-10 10:10:00,818 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT002X: F1140_2140 is NARROW but F1548_2548 is WIDE
+2026-04-10 10:10:00,818 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT002X: F1548_2548 is WIDE but F1033_2033 is NARROW
+2026-04-10 10:10:00,819 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT004X: F1862_2862 is NARROW but F570_1570 is WIDE
+2026-04-10 10:10:00,819 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT080X: F1354_2354 is NARROW but F1196_2196 is WIDE
+2026-04-10 10:10:00,819 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT080X: F1196_2196 is WIDE but F794_1794 is NARROW
+2026-04-10 10:10:00,820 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT080X: F794_1794 is NARROW but F785_1785 is WIDE
+2026-04-10 10:10:00,820 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT080X: F785_1785 is WIDE but F1703_2703 is NARROW
+2026-04-10 10:10:00,820 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT081X: F2073_3073 is NARROW but F504_1504 is WIDE
+2026-04-10 10:10:00,820 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT081X: F504_1504 is WIDE but F1719_2719 is NARROW
+2026-04-10 10:10:00,821 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT006X: F302_1302 is NARROW but F529_1529 is WIDE
+2026-04-10 10:10:00,821 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT006X: F1128_2128 is WIDE but F1486_2486 is NARROW
+2026-04-10 10:10:00,821 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT007X: F479_1479 is NARROW but F2026_3026 is WIDE
+2026-04-10 10:10:00,821 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT007X: F2026_3026 is WIDE but F1257_2257 is NARROW
+2026-04-10 10:10:00,822 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT083X: F56_1056 is NARROW but F575_1575 is WIDE
+2026-04-10 10:10:00,822 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT083X: F575_1575 is WIDE but F808_1808 is NARROW
+2026-04-10 10:10:00,822 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT009X: F748_1748 is WIDE but F245_1245 is NARROW
+2026-04-10 10:10:00,822 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT085X: F1995_2995 is NARROW but F459_1459 is WIDE
+2026-04-10 10:10:00,822 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT085X: F459_1459 is WIDE but F488_1488 is NARROW
+2026-04-10 10:10:00,824 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT010X: F1855_2855 is NARROW but F569_1569 is WIDE
+2026-04-10 10:10:00,824 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT010X: F569_1569 is WIDE but F520_1520 is NARROW
+2026-04-10 10:10:00,824 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT086X: F425_1425 is NARROW but F817_1817 is WIDE
+2026-04-10 10:10:00,824 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT086X: F817_1817 is WIDE but F1151_2151 is NARROW
+2026-04-10 10:10:00,825 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT088X: F722_1722 is NARROW but F1396_2396 is WIDE
+2026-04-10 10:10:00,825 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT088X: F1396_2396 is WIDE but F1314_2314 is NARROW
+2026-04-10 10:10:00,825 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT247X: F1261_2261 is NARROW but F127_1127 is WIDE
+2026-04-10 10:10:00,826 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT248X: F1635_2635 is NARROW but F61_1061 is WIDE
+2026-04-10 10:10:00,826 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT248X: F61_1061 is WIDE but F905_1905 is NARROW
+2026-04-10 10:10:00,826 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT249X: F1829_2829 is WIDE but F1960_2960 is NARROW
+2026-04-10 10:10:00,827 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT249X: F1960_2960 is NARROW but F747_1747 is WIDE
+2026-04-10 10:10:00,827 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT249X: F747_1747 is WIDE but F1529_2529 is NARROW
+2026-04-10 10:10:00,827 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT250X: F450_1450 is NARROW but F389_1389 is WIDE
+2026-04-10 10:10:00,827 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT250X: F389_1389 is WIDE but F801_1801 is NARROW
+2026-04-10 10:10:00,827 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT013X: F221_1221 is WIDE but F1496_2496 is NARROW
+2026-04-10 10:10:00,829 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT091X: F375_1375 is NARROW but F692_1692 is WIDE
+2026-04-10 10:10:00,829 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT091X: F1984_2984 is WIDE but F273_1273 is NARROW
+2026-04-10 10:10:00,829 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT015X: F296_1296 is NARROW but F951_1951 is WIDE
+2026-04-10 10:10:00,829 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT015X: F951_1951 is WIDE but F1201_2201 is NARROW
+2026-04-10 10:10:00,830 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT015X: F1783_2783 is NARROW but F767_1767 is WIDE
+2026-04-10 10:10:00,830 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT251X: F1729_2729 is WIDE but F1189_2189 is NARROW
+2026-04-10 10:10:00,830 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT251X: F1535_2535 is NARROW but F568_1568 is WIDE
+2026-04-10 10:10:00,830 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT094X: F836_1836 is NARROW but F1986_2986 is WIDE
+2026-04-10 10:10:00,830 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT094X: F1986_2986 is WIDE but F665_1665 is NARROW
+2026-04-10 10:10:00,831 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT019X: F693_1693 is WIDE but F829_1829 is NARROW
+2026-04-10 10:10:00,831 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT252X: F1835_2835 is NARROW but F966_1966 is WIDE
+2026-04-10 10:10:00,831 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT000X: F1510_2510 is NARROW but F95_1095 is WIDE
+2026-04-10 10:10:00,831 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT000X: F95_1095 is WIDE but F926_1926 is NARROW
+2026-04-10 10:10:00,832 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT096X: F68_1068 is WIDE but F1343_2343 is NARROW
+2026-04-10 10:10:00,832 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT254X: F1704_2704 is WIDE but F1237_2237 is NARROW
+2026-04-10 10:10:00,832 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT255X: F1959_2959 is NARROW but F48_1048 is WIDE
+2026-04-10 10:10:00,833 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT255X: F1070_2070 is WIDE but F2060_3060 is NARROW
+2026-04-10 10:10:00,833 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT020X: F67_1067 is WIDE but F254_1254 is NARROW
+2026-04-10 10:10:00,833 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT020X: F254_1254 is NARROW but F954_1954 is WIDE
+2026-04-10 10:10:00,833 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT020X: F954_1954 is WIDE but F256_1256 is NARROW
+2026-04-10 10:10:00,834 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT256X: F60_1060 is WIDE but F935_1935 is NARROW
+2026-04-10 10:10:00,834 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT022X: F858_1858 is NARROW but F93_1093 is WIDE
+2026-04-10 10:10:00,834 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT022X: F433_1433 is WIDE but F1639_2639 is NARROW
+2026-04-10 10:10:00,835 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT023X: F769_1769 is NARROW but F1219_2219 is WIDE
+2026-04-10 10:10:00,835 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT023X: F1219_2219 is WIDE but F1379_2379 is NARROW
+2026-04-10 10:10:00,835 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT024X: F821_1821 is WIDE but F1408_2408 is NARROW
+2026-04-10 10:10:00,835 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT024X: F1408_2408 is NARROW but F669_1669 is WIDE
+2026-04-10 10:10:00,835 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT258X: F442_1442 is WIDE but F297_1297 is NARROW
+2026-04-10 10:10:00,837 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT258X: F859_1859 is NARROW but F1976_2976 is WIDE
+2026-04-10 10:10:00,837 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT098X: F796_1796 is NARROW but F1071_2071 is WIDE
+2026-04-10 10:10:00,837 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT259X: F1928_2928 is NARROW but F1036_2036 is WIDE
+2026-04-10 10:10:00,837 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT259X: F1036_2036 is WIDE but F518_1518 is NARROW
+2026-04-10 10:10:00,837 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT027X: F1022_2022 is NARROW but F443_1443 is WIDE
+2026-04-10 10:10:00,838 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT027X: F444_1444 is WIDE but F1007_2007 is NARROW
+2026-04-10 10:10:00,838 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT076X: F1320_2320 is NARROW but F1846_2846 is WIDE
+2026-04-10 10:10:00,838 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT029X: F1376_2376 is NARROW but F1400_2400 is WIDE
+2026-04-10 10:10:00,839 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT029X: F1400_2400 is WIDE but F1700_2700 is NARROW
+2026-04-10 10:10:00,839 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT029X: F40_1040 is NARROW but F10_1010 is WIDE
+2026-04-10 10:10:00,839 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT029X: F10_1010 is WIDE but F35_1035 is NARROW
+2026-04-10 10:10:00,839 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT101X: F1051_2051 is NARROW but F933_1933 is WIDE
+2026-04-10 10:10:00,840 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT102X: F632_1632 is NARROW but F225_1225 is WIDE
+2026-04-10 10:10:00,840 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT103X: F786_1786 is WIDE but F1877_2877 is NARROW
+2026-04-10 10:10:00,840 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT103X: F261_1261 is NARROW but F1810_2810 is WIDE
+2026-04-10 10:10:00,840 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT103X: F1810_2810 is WIDE but F429_1429 is NARROW
+2026-04-10 10:10:00,842 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT034X: F1485_2485 is NARROW but F586_1586 is WIDE
+2026-04-10 10:10:00,842 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT034X: F586_1586 is WIDE but F269_1269 is NARROW
+2026-04-10 10:10:00,842 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT035X: F1245_2245 is NARROW but F1038_2038 is WIDE
+2026-04-10 10:10:00,842 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT035X: F1038_2038 is WIDE but F1895_2895 is NARROW
+2026-04-10 10:10:00,842 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT036X: F1831_2831 is WIDE but F1632_2632 is NARROW
+2026-04-10 10:10:00,843 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT038X: F1369_2369 is NARROW but F1195_2195 is WIDE
+2026-04-10 10:10:00,843 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT038X: F388_1388 is WIDE but F1169_2169 is NARROW
+2026-04-10 10:10:00,843 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT260X: F1841_2841 is WIDE but F1406_2406 is NARROW
+2026-04-10 10:10:00,843 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT039X: F1558_2558 is NARROW but F1899_2899 is WIDE
+2026-04-10 10:10:00,844 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT039X: F766_1766 is WIDE but F1027_2027 is NARROW
+2026-04-10 10:10:00,844 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT261X: F473_1473 is NARROW but F220_1220 is WIDE
+2026-04-10 10:10:00,844 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT261X: F1985_2985 is WIDE but F555_1555 is NARROW
+2026-04-10 10:10:00,844 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT040X: F182_1182 is NARROW but F230_1230 is WIDE
+2026-04-10 10:10:00,845 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT040X: F230_1230 is WIDE but F549_1549 is NARROW
+2026-04-10 10:10:00,845 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT040X: F549_1549 is NARROW but F461_1461 is WIDE
+2026-04-10 10:10:00,845 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT262X: F508_1508 is NARROW but F1989_2989 is WIDE
+2026-04-10 10:10:00,845 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT262X: F1989_2989 is WIDE but F1714_2714 is NARROW
+2026-04-10 10:10:00,846 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT042X: F567_1567 is WIDE but F2076_3076 is NARROW
+2026-04-10 10:10:00,846 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT263X: F1283_2283 is NARROW but F70_1070 is WIDE
+2026-04-10 10:10:00,846 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT104X: F1930_2930 is NARROW but F1981_2981 is WIDE
+2026-04-10 10:10:00,847 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT104X: F1981_2981 is WIDE but F2046_3046 is NARROW
+2026-04-10 10:10:00,847 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT105X: F998_1998 is NARROW but F1395_2395 is WIDE
+2026-04-10 10:10:00,847 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT105X: F1395_2395 is WIDE but F487_1487 is NARROW
+2026-04-10 10:10:00,848 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT044X: F706_1706 is NARROW but F2029_3029 is WIDE
+2026-04-10 10:10:00,848 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT264X: F1830_2830 is WIDE but F895_1895 is NARROW
+2026-04-10 10:10:00,848 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT264X: F895_1895 is NARROW but F1397_2397 is WIDE
+2026-04-10 10:10:00,848 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT107X: F1249_2249 is NARROW but F1572_2572 is WIDE
+2026-04-10 10:10:00,849 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT107X: F1572_2572 is WIDE but F1344_2344 is NARROW
+2026-04-10 10:10:00,849 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT108X: F827_1827 is NARROW but F930_1930 is WIDE
+2026-04-10 10:10:00,849 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT108X: F930_1930 is WIDE but F1721_2721 is NARROW
+2026-04-10 10:10:00,849 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT265X: F1870_2870 is NARROW but F1705_2705 is WIDE
+2026-04-10 10:10:00,850 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT265X: F1706_2706 is WIDE but F135_1135 is NARROW
+2026-04-10 10:10:00,850 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT109X: F1194_2194 is WIDE but F19_1019 is NARROW
+2026-04-10 10:10:00,850 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT109X: F19_1019 is NARROW but F789_1789 is WIDE
+2026-04-10 10:10:00,851 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT109X: F789_1789 is WIDE but F428_1428 is NARROW
+2026-04-10 10:10:00,851 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT046X: F361_1361 is NARROW but F226_1226 is WIDE
+2026-04-10 10:10:00,851 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT266X: F1710_2710 is NARROW but F109_1109 is WIDE
+2026-04-10 10:10:00,851 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT266X: F109_1109 is WIDE but F1276_2276 is NARROW
+2026-04-10 10:10:00,852 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT267X: F876_1876 is NARROW but F787_1787 is WIDE
+2026-04-10 10:10:00,852 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT267X: F787_1787 is WIDE but F1937_2937 is NARROW
+2026-04-10 10:10:00,852 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT267X: F1937_2937 is NARROW but F823_1823 is WIDE
+2026-04-10 10:10:00,853 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT268X: F846_1846 is NARROW but F764_1764 is WIDE
+2026-04-10 10:10:00,853 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT268X: F764_1764 is WIDE but F427_1427 is NARROW
+2026-04-10 10:10:00,853 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT111X: F1073_2073 is NARROW but F530_1530 is WIDE
+2026-04-10 10:10:00,853 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT111X: F531_1531 is WIDE but F1681_2681 is NARROW
+2026-04-10 10:10:00,853 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT048X: F324_1324 is NARROW but F820_1820 is WIDE
+2026-04-10 10:10:00,855 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT048X: F820_1820 is WIDE but F116_1116 is NARROW
+2026-04-10 10:10:00,855 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT048X: F1380_2380 is NARROW but F231_1231 is WIDE
+2026-04-10 10:10:00,855 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT048X: F231_1231 is WIDE but F676_1676 is NARROW
+2026-04-10 10:10:00,855 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT049X: F1890_2890 is NARROW but F1401_2401 is WIDE
+2026-04-10 10:10:00,856 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT049X: F1401_2401 is WIDE but F1720_2720 is NARROW
+2026-04-10 10:10:00,856 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT049X: F1278_2278 is NARROW but F1575_2575 is WIDE
+2026-04-10 10:10:00,856 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT115X: F852_1852 is NARROW but F1974_2974 is WIDE
+2026-04-10 10:10:00,856 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT115X: F1974_2974 is WIDE but F483_1483 is NARROW
+2026-04-10 10:10:00,857 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT117X: F1792_2792 is NARROW but F782_1782 is WIDE
+2026-04-10 10:10:00,857 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT117X: F694_1694 is WIDE but F217_1217 is NARROW
+2026-04-10 10:10:00,857 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT271X: F1540_2540 is NARROW but F505_1505 is WIDE
+2026-04-10 10:10:00,857 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT271X: F505_1505 is WIDE but F742_1742 is NARROW
+2026-04-10 10:10:00,859 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT053X: F1305_2305 is NARROW but F1843_2843 is WIDE
+2026-04-10 10:10:00,859 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT053X: F1843_2843 is WIDE but F854_1854 is NARROW
+2026-04-10 10:10:00,859 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT120X: F80_1080 is NARROW but F1906_2906 is WIDE
+2026-04-10 10:10:00,859 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT277X: F721_1721 is NARROW but F623_1623 is WIDE
+2026-04-10 10:10:00,860 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT277X: F623_1623 is WIDE but F1155_2155 is NARROW
+2026-04-10 10:10:00,860 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT123X: F762_1762 is WIDE but F1584_2584 is NARROW
+2026-04-10 10:10:00,860 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT124X: F1394_2394 is WIDE but F1619_2619 is NARROW
+2026-04-10 10:10:00,860 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT124X: F1619_2619 is NARROW but F1904_2904 is WIDE
+2026-04-10 10:10:00,861 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT124X: F1904_2904 is WIDE but F1796_2796 is NARROW
+2026-04-10 10:10:00,861 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT126X: F631_1631 is NARROW but F1398_2398 is WIDE
+2026-04-10 10:10:00,861 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT126X: F1398_2398 is WIDE but F2047_3047 is NARROW
+2026-04-10 10:10:00,862 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT279X: F1311_2311 is NARROW but F1696_2696 is WIDE
+2026-04-10 10:10:00,862 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT056X: F982_1982 is NARROW but F1021_2021 is WIDE
+2026-04-10 10:10:00,862 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT057X: F1570_2570 is WIDE but F1860_2860 is NARROW
+2026-04-10 10:10:00,862 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT057X: F718_1718 is NARROW but F611_1611 is WIDE
+2026-04-10 10:10:00,862 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT057X: F611_1611 is WIDE but F1003_2003 is NARROW
+2026-04-10 10:10:00,863 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT058X: F34_1034 is NARROW but F2066_3066 is WIDE
+2026-04-10 10:10:00,863 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT129X: F1508_2508 is NARROW but F1402_2402 is WIDE
+2026-04-10 10:10:00,863 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT129X: F1402_2402 is WIDE but F1463_2463 is NARROW
+2026-04-10 10:10:00,864 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT281X: F534_1534 is NARROW but F953_1953 is WIDE
+2026-04-10 10:10:00,864 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT281X: F953_1953 is WIDE but F197_1197 is NARROW
+2026-04-10 10:10:00,864 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT130X: F1190_2190 is NARROW but F822_1822 is WIDE
+2026-04-10 10:10:00,864 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT130X: F822_1822 is WIDE but F1622_2622 is NARROW
+2026-04-10 10:10:00,864 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT131X: F705_1705 is NARROW but F383_1383 is WIDE
+2026-04-10 10:10:00,865 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT132X: F1212_2212 is NARROW but F1832_2832 is WIDE
+2026-04-10 10:10:00,865 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT132X: F1832_2832 is WIDE but F142_1142 is NARROW
+2026-04-10 10:10:00,865 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT061X: F18_1018 is NARROW but F1973_2973 is WIDE
+2026-04-10 10:10:00,865 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT061X: F1973_2973 is WIDE but F1055_2055 is NARROW
+2026-04-10 10:10:00,866 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT062X: F888_1888 is NARROW but F63_1063 is WIDE
+2026-04-10 10:10:00,866 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT062X: F63_1063 is WIDE but F907_1907 is NARROW
+2026-04-10 10:10:00,866 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT134X: F500_1500 is NARROW but F391_1391 is WIDE
+2026-04-10 10:10:00,868 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT134X: F391_1391 is WIDE but F1229_2229 is NARROW
+2026-04-10 10:10:00,868 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT135X: F937_1937 is NARROW but F932_1932 is WIDE
+2026-04-10 10:10:00,868 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT135X: F932_1932 is WIDE but F1158_2158 is NARROW
+2026-04-10 10:10:00,868 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT284X: F746_1746 is WIDE but F1752_2752 is NARROW
+2026-04-10 10:10:00,868 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT136X: F432_1432 is WIDE but F293_1293 is NARROW
+2026-04-10 10:10:00,869 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT063X: F1025_2025 is NARROW but F813_1813 is WIDE
+2026-04-10 10:10:00,869 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT063X: F813_1813 is WIDE but F336_1336 is NARROW
+2026-04-10 10:10:00,869 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT137X: F1638_2638 is NARROW but F434_1434 is WIDE
+2026-04-10 10:10:00,869 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT287X: F1417_2417 is NARROW but F387_1387 is WIDE
+2026-04-10 10:10:00,870 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT287X: F387_1387 is WIDE but F1666_2666 is NARROW
+2026-04-10 10:10:00,870 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT138X: F600_1600 is NARROW but F964_1964 is WIDE
+2026-04-10 10:10:00,870 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT138X: F965_1965 is WIDE but F517_1517 is NARROW
+2026-04-10 10:10:00,870 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT139X: F1972_2972 is WIDE but F2037_3037 is NARROW
+2026-04-10 10:10:00,870 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT140X: F2036_3036 is NARROW but F667_1667 is WIDE
+2026-04-10 10:10:00,871 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT140X: F667_1667 is WIDE but F1391_2391 is NARROW
+2026-04-10 10:10:00,871 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT288X: F1949_2949 is NARROW but F1573_2573 is WIDE
+2026-04-10 10:10:00,871 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT064X: F1794_2794 is NARROW but F222_1222 is WIDE
+2026-04-10 10:10:00,872 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT064X: F222_1222 is WIDE but F244_1244 is NARROW
+2026-04-10 10:10:00,872 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT141X: F741_1741 is NARROW but F902_1902 is WIDE
+2026-04-10 10:10:00,872 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT141X: F902_1902 is WIDE but F1940_2940 is NARROW
+2026-04-10 10:10:00,872 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT142X: F47_1047 is WIDE but F522_1522 is NARROW
+2026-04-10 10:10:00,874 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT143X: F274_1274 is NARROW but F1181_2181 is WIDE
+2026-04-10 10:10:00,874 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT144X: F1694_2694 is WIDE but F100_1100 is NARROW
+2026-04-10 10:10:00,874 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT065X: F1068_2068 is WIDE but F1339_2339 is NARROW
+2026-04-10 10:10:00,875 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT290X: F1724_2724 is NARROW but F1035_2035 is WIDE
+2026-04-10 10:10:00,875 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT290X: F1035_2035 is WIDE but F1603_2603 is NARROW
+2026-04-10 10:10:00,875 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT146X: F710_1710 is NARROW but F931_1931 is WIDE
+2026-04-10 10:10:00,875 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT146X: F931_1931 is WIDE but F467_1467 is NARROW
+2026-04-10 10:10:00,875 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT146X: F467_1467 is NARROW but F96_1096 is WIDE
+2026-04-10 10:10:00,876 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT292X: F1988_2988 is WIDE but F2080_3080 is NARROW
+2026-04-10 10:10:00,876 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT293X: F1015_2015 is WIDE but F1114_2114 is NARROW
+2026-04-10 10:10:00,876 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT067X: F1859_2859 is NARROW but F2027_3027 is WIDE
+2026-04-10 10:10:00,876 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT067X: F2027_3027 is WIDE but F890_1890 is NARROW
+2026-04-10 10:10:00,877 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT068X: F2109_3109 is NARROW but F1695_2695 is WIDE
+2026-04-10 10:10:00,877 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT068X: F1695_2695 is WIDE but F1918_2918 is NARROW
+2026-04-10 10:10:00,877 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT151X: F436_1436 is NARROW but F816_1816 is WIDE
+2026-04-10 10:10:00,877 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT151X: F816_1816 is WIDE but F615_1615 is NARROW
+2026-04-10 10:10:00,878 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT151X: F615_1615 is NARROW but F749_1749 is WIDE
+2026-04-10 10:10:00,878 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT152X: F121_1121 is NARROW but F668_1668 is WIDE
+2026-04-10 10:10:00,878 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT152X: F668_1668 is WIDE but F1925_2925 is NARROW
+2026-04-10 10:10:00,878 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT153X: F1554_2554 is NARROW but F232_1232 is WIDE
+2026-04-10 10:10:00,879 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT154X: F107_1107 is NARROW but F1735_2735 is WIDE
+2026-04-10 10:10:00,879 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT295X: F259_1259 is NARROW but F1121_2121 is WIDE
+2026-04-10 10:10:00,879 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT295X: F1121_2121 is WIDE but F1789_2789 is NARROW
+2026-04-10 10:10:00,879 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT155X: F1264_2264 is NARROW but F64_1064 is WIDE
+2026-04-10 10:10:00,879 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT155X: F64_1064 is WIDE but F2096_3096 is NARROW
+2026-04-10 10:10:00,880 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT296X: F1335_2335 is NARROW but F900_1900 is WIDE
+2026-04-10 10:10:00,880 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT296X: F900_1900 is WIDE but F1560_2560 is NARROW
+2026-04-10 10:10:00,880 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT157X: F1717_2717 is NARROW but F899_1899 is WIDE
+2026-04-10 10:10:00,881 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT157X: F899_1899 is WIDE but F2110_3110 is NARROW
+2026-04-10 10:10:00,881 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT158X: F648_1648 is NARROW but F1807_2807 is WIDE
+2026-04-10 10:10:00,881 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT158X: F1807_2807 is WIDE but F657_1657 is NARROW
+2026-04-10 10:10:00,881 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT158X: F657_1657 is NARROW but F1992_2992 is WIDE
+2026-04-10 10:10:00,882 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT158X: F1992_2992 is WIDE but F167_1167 is NARROW
+2026-04-10 10:10:00,882 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT297X: F809_1809 is WIDE but F1225_2225 is NARROW
+2026-04-10 10:10:00,882 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT297X: F1225_2225 is NARROW but F818_1818 is WIDE
+2026-04-10 10:10:00,883 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT297X: F818_1818 is WIDE but F198_1198 is NARROW
+2026-04-10 10:10:00,883 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT161X: F126_1126 is WIDE but F629_1629 is NARROW
+2026-04-10 10:10:00,883 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT162X: F359_1359 is NARROW but F2065_3065 is WIDE
+2026-04-10 10:10:00,883 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT163X: F91_1091 is WIDE but F1132_2132 is NARROW
+2026-04-10 10:10:00,884 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT164X: F2062_3062 is WIDE but F1319_2319 is NARROW
+2026-04-10 10:10:00,884 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT164X: F422_1422 is NARROW but F1223_2223 is WIDE
+2026-04-10 10:10:00,884 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT298X: F673_1673 is NARROW but F1122_2122 is WIDE
+2026-04-10 10:10:00,884 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT239X: F1626_2626 is NARROW but F390_1390 is WIDE
+2026-04-10 10:10:00,885 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT167X: F539_1539 is NARROW but F381_1381 is WIDE
+2026-04-10 10:10:00,885 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT167X: F381_1381 is WIDE but F2015_3015 is NARROW
+2026-04-10 10:10:00,885 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT168X: F2094_3094 is NARROW but F460_1460 is WIDE
+2026-04-10 10:10:00,885 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT070X: F773_1773 is NARROW but F1908_2908 is WIDE
+2026-04-10 10:10:00,886 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT169X: F1030_2030 is NARROW but F112_1112 is WIDE
+2026-04-10 10:10:00,886 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT169X: F112_1112 is WIDE but F1254_2254 is NARROW
+2026-04-10 10:10:00,886 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT170X: F828_1828 is NARROW but F1980_2980 is WIDE
+2026-04-10 10:10:00,887 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT170X: F1980_2980 is WIDE but F1308_2308 is NARROW
+2026-04-10 10:10:00,887 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT171X: F430_1430 is WIDE but F265_1265 is NARROW
+2026-04-10 10:10:00,887 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT171X: F1561_2561 is NARROW but F2030_3030 is WIDE
+2026-04-10 10:10:00,887 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT299X: F851_1851 is NARROW but F810_1810 is WIDE
+2026-04-10 10:10:00,888 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT299X: F810_1810 is WIDE but F105_1105 is NARROW
+2026-04-10 10:10:00,888 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT299X: F105_1105 is NARROW but F1733_2733 is WIDE
+2026-04-10 10:10:00,888 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT172X: F1718_2718 is NARROW but F864_1864 is WIDE
+2026-04-10 10:10:00,889 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT172X: F864_1864 is WIDE but F1887_2887 is NARROW
+2026-04-10 10:10:00,889 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT300X: F745_1745 is WIDE but F1355_2355 is NARROW
+2026-04-10 10:10:00,889 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT173X: F583_1583 is WIDE but F155_1155 is NARROW
+2026-04-10 10:10:00,889 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT302X: F308_1308 is NARROW but F929_1929 is WIDE
+2026-04-10 10:10:00,891 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT302X: F929_1929 is WIDE but F2088_3088 is NARROW
+2026-04-10 10:10:00,891 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT177X: F1957_2957 is NARROW but F52_1052 is WIDE
+2026-04-10 10:10:00,891 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT179X: F1524_2524 is NARROW but F956_1956 is WIDE
+2026-04-10 10:10:00,891 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT181X: F1880_2880 is NARROW but F447_1447 is WIDE
+2026-04-10 10:10:00,891 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT303X: F1125_2125 is WIDE but F1371_2371 is NARROW
+2026-04-10 10:10:00,891 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT182X: F1126_2126 is WIDE but F408_1408 is NARROW
+2026-04-10 10:10:00,892 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT182X: F408_1408 is NARROW but F1221_2221 is WIDE
+2026-04-10 10:10:00,892 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT183X: F1143_2143 is NARROW but F445_1445 is WIDE
+2026-04-10 10:10:00,892 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT183X: F445_1445 is WIDE but F598_1598 is NARROW
+2026-04-10 10:10:00,892 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT304X: F1509_2509 is NARROW but F790_1790 is WIDE
+2026-04-10 10:10:00,893 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT305X: F613_1613 is NARROW but F1018_2018 is WIDE
+2026-04-10 10:10:00,893 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT306X: F1817_2817 is NARROW but F1898_2898 is WIDE
+2026-04-10 10:10:00,893 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT307X: F1414_2414 is NARROW but F695_1695 is WIDE
+2026-04-10 10:10:00,893 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT071X: F1409_2409 is NARROW but F65_1065 is WIDE
+2026-04-10 10:10:00,893 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT186X: F2028_3028 is WIDE but F1253_2253 is NARROW
+2026-04-10 10:10:00,895 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT188X: F1218_2218 is WIDE but F1145_2145 is NARROW
+2026-04-10 10:10:00,895 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT189X: F666_1666 is WIDE but F578_1578 is NARROW
+2026-04-10 10:10:00,895 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT189X: F74_1074 is NARROW but F1403_2403 is WIDE
+2026-04-10 10:10:00,895 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT189X: F1403_2403 is WIDE but F726_1726 is NARROW
+2026-04-10 10:10:00,895 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT190X: F898_1898 is WIDE but F1365_2365 is NARROW
+2026-04-10 10:10:00,896 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT191X: F2012_3012 is NARROW but F608_1608 is WIDE
+2026-04-10 10:10:00,896 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT191X: F609_1609 is WIDE but F1186_2186 is NARROW
+2026-04-10 10:10:00,896 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT193X: F396_1396 is NARROW but F867_1867 is WIDE
+2026-04-10 10:10:00,896 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT309X: F1154_2154 is NARROW but F1990_2990 is WIDE
+2026-04-10 10:10:00,897 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT309X: F1990_2990 is WIDE but F1415_2415 is NARROW
+2026-04-10 10:10:00,897 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT310X: F654_1654 is NARROW but F1842_2842 is WIDE
+2026-04-10 10:10:00,897 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT310X: F1842_2842 is WIDE but F235_1235 is NARROW
+2026-04-10 10:10:00,897 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT195X: F819_1819 is WIDE but F394_1394 is NARROW
+2026-04-10 10:10:00,899 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT311X: F79_1079 is NARROW but F1979_2979 is WIDE
+2026-04-10 10:10:00,899 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT311X: F1979_2979 is WIDE but F880_1880 is NARROW
+2026-04-10 10:10:00,899 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT198X: F928_1928 is WIDE but F309_1309 is NARROW
+2026-04-10 10:10:00,899 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT314X: F1544_2544 is WIDE but F546_1546 is NARROW
+2026-04-10 10:10:00,899 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT200X: F503_1503 is WIDE but F2074_3074 is NARROW
+2026-04-10 10:10:00,900 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT200X: F2074_3074 is NARROW but F1127_2127 is WIDE
+2026-04-10 10:10:00,900 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT200X: F1127_2127 is WIDE but F843_1843 is NARROW
+2026-04-10 10:10:00,900 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT316X: F1982_2982 is WIDE but F1942_2942 is NARROW
+2026-04-10 10:10:00,900 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT316X: F1942_2942 is NARROW but F382_1382 is WIDE
+2026-04-10 10:10:00,901 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT316X: F382_1382 is WIDE but F123_1123 is NARROW
+2026-04-10 10:10:00,901 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT203X: F582_1582 is WIDE but F1891_2891 is NARROW
+2026-04-10 10:10:00,901 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT204X: F1526_2526 is NARROW but F431_1431 is WIDE
+2026-04-10 10:10:00,901 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT204X: F431_1431 is WIDE but F1012_2012 is NARROW
+2026-04-10 10:10:00,901 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT317X: F871_1871 is NARROW but F812_1812 is WIDE
+2026-04-10 10:10:00,902 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT317X: F812_1812 is WIDE but F1392_2392 is NARROW
+2026-04-10 10:10:00,902 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT318X: F1120_2120 is WIDE but F1795_2795 is NARROW
+2026-04-10 10:10:00,902 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT207X: F862_1862 is WIDE but F38_1038 is NARROW
+2026-04-10 10:10:00,902 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT207X: F38_1038 is NARROW but F9_1009 is WIDE
+2026-04-10 10:10:00,904 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT207X: F9_1009 is WIDE but F1032_2032 is NARROW
+2026-04-10 10:10:00,904 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT207X: F1032_2032 is NARROW but F532_1532 is WIDE
+2026-04-10 10:10:00,904 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT209X: F1689_2689 is NARROW but F584_1584 is WIDE
+2026-04-10 10:10:00,904 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT209X: F584_1584 is WIDE but F1673_2673 is NARROW
+2026-04-10 10:10:00,904 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT213X: F108_1108 is WIDE but F958_1958 is NARROW
+2026-04-10 10:10:00,905 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT214X: F963_1963 is WIDE but F315_1315 is NARROW
+2026-04-10 10:10:00,905 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT320X: F734_1734 is NARROW but F1546_2546 is WIDE
+2026-04-10 10:10:00,905 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT320X: F1546_2546 is WIDE but F1740_2740 is NARROW
+2026-04-10 10:10:00,905 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT321X: F141_1141 is NARROW but F1833_2833 is WIDE
+2026-04-10 10:10:00,906 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT322X: F1744_2744 is NARROW but F129_1129 is WIDE
+2026-04-10 10:10:00,906 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT323X: F1329_2329 is NARROW but F128_1128 is WIDE
+2026-04-10 10:10:00,906 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT323X: F128_1128 is WIDE but F960_1960 is NARROW
+2026-04-10 10:10:00,907 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT217X: F527_1527 is WIDE but F98_1098 is NARROW
+2026-04-10 10:10:00,907 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT217X: F1076_2076 is NARROW but F1404_2404 is WIDE
+2026-04-10 10:10:00,907 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT218X: F2057_3057 is NARROW but F507_1507 is WIDE
+2026-04-10 10:10:00,907 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT218X: F507_1507 is WIDE but F1882_2882 is NARROW
+2026-04-10 10:10:00,909 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT219X: F1776_2776 is NARROW but F1732_2732 is WIDE
+2026-04-10 10:10:00,909 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT219X: F1732_2732 is WIDE but F1567_2567 is NARROW
+2026-04-10 10:10:00,909 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT220X: F1477_2477 is NARROW but F784_1784 is WIDE
+2026-04-10 10:10:00,909 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT220X: F784_1784 is WIDE but F136_1136 is NARROW
+2026-04-10 10:10:00,910 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT324X: F228_1228 is WIDE but F1739_2739 is NARROW
+2026-04-10 10:10:00,910 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT222X: F1059_2059 is NARROW but F1545_2545 is WIDE
+2026-04-10 10:10:00,910 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT222X: F1545_2545 is WIDE but F1202_2202 is NARROW
+2026-04-10 10:10:00,910 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT223X: F554_1554 is NARROW but F446_1446 is WIDE
+2026-04-10 10:10:00,911 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT223X: F446_1446 is WIDE but F915_1915 is NARROW
+2026-04-10 10:10:00,911 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT325X: F815_1815 is WIDE but F894_1894 is NARROW
+2026-04-10 10:10:00,911 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT326X: F607_1607 is WIDE but F332_1332 is NARROW
+2026-04-10 10:10:00,912 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT224X: F736_1736 is NARROW but F1129_2129 is WIDE
+2026-04-10 10:10:00,912 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT224X: F1129_2129 is WIDE but F2119_3119 is NARROW
+2026-04-10 10:10:00,912 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT225X: F1174_2174 is NARROW but F384_1384 is WIDE
+2026-04-10 10:10:00,912 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT225X: F384_1384 is WIDE but F2017_3017 is NARROW
+2026-04-10 10:10:00,913 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT226X: F519_1519 is NARROW but F448_1448 is WIDE
+2026-04-10 10:10:00,913 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT227X: F164_1164 is NARROW but F968_1968 is WIDE
+2026-04-10 10:10:00,913 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT229X: F1451_2451 is NARROW but F990_1990 is WIDE
+2026-04-10 10:10:00,913 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT230X: F802_1802 is NARROW but F1130_2130 is WIDE
+2026-04-10 10:10:00,914 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT233X: F1164_2164 is NARROW but F385_1385 is WIDE
+2026-04-10 10:10:00,914 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT236X: F1227_2227 is NARROW but F130_1130 is WIDE
+2026-04-10 10:10:00,914 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT236X: F130_1130 is WIDE but F756_1756 is NARROW
+2026-04-10 10:10:00,914 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT238X: F419_1419 is NARROW but F1809_2809 is WIDE
+2026-04-10 10:10:00,915 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT238X: F1809_2809 is WIDE but F1797_2797 is NARROW
+2026-04-10 10:10:00,915 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT330X: F1503_2503 is NARROW but F955_1955 is WIDE
+2026-04-10 10:10:00,915 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT330X: F955_1955 is WIDE but F1804_2804 is NARROW
+2026-04-10 10:10:00,915 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT331X: F883_1883 is NARROW but F987_1987 is WIDE
+2026-04-10 10:10:00,916 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT333X: F458_1458 is WIDE but F848_1848 is NARROW
+2026-04-10 10:10:00,916 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT334X: F1001_2001 is NARROW but F1708_2708 is WIDE
+2026-04-10 10:10:00,916 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT335X: F1571_2571 is WIDE but F1685_2685 is NARROW
+2026-04-10 10:10:00,917 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT338X: F358_1358 is NARROW but F901_1901 is WIDE
+2026-04-10 10:10:00,917 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT338X: F1020_2020 is WIDE but F1920_2920 is NARROW
+2026-04-10 10:10:00,917 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT340X: F1238_2238 is NARROW but F574_1574 is WIDE
+2026-04-10 10:10:00,917 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT340X: F574_1574 is WIDE but F1838_2838 is NARROW
+2026-04-10 10:10:00,918 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT341X: F1680_2680 is NARROW but F1549_2549 is WIDE
+2026-04-10 10:10:00,918 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT342X: F1614_2614 is NARROW but F585_1585 is WIDE
+2026-04-10 10:10:00,918 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT342X: F585_1585 is WIDE but F914_1914 is NARROW
+2026-04-10 10:10:00,918 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT343X: F1220_2220 is WIDE but F1913_2913 is NARROW
+2026-04-10 10:10:00,919 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT347X: F624_1624 is WIDE but F1701_2701 is NARROW
+2026-04-10 10:10:00,919 - ERROR - exporter -   [TYPE_MISMATCH] Tail VT347X: F237_1237 is NARROW but F587_1587 is WIDE
+2026-04-10 10:10:00,919 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_001: F229_1229 is WIDE but F1963_2963 is NARROW
+2026-04-10 10:10:00,919 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_002: F952_1952 is WIDE but F1390_2390 is NARROW
+2026-04-10 10:10:00,920 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_012: F1542_2542 is NARROW but F1547_2547 is WIDE
+2026-04-10 10:10:00,920 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_016: F1738_2738 is NARROW but F625_1625 is WIDE
+2026-04-10 10:10:00,920 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_016: F625_1625 is WIDE but F873_1873 is NARROW
+2026-04-10 10:10:00,920 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_017: F2052_3052 is NARROW but F1574_2574 is WIDE
+2026-04-10 10:10:00,920 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_021: F94_1094 is WIDE but F1511_2511 is NARROW
+2026-04-10 10:10:00,921 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_022: F788_1788 is WIDE but F973_1973 is NARROW
+2026-04-10 10:10:00,921 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_032: F811_1811 is WIDE but F89_1089 is NARROW
+2026-04-10 10:10:00,921 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_035: F1690_2690 is NARROW but F1123_2123 is WIDE
+2026-04-10 10:10:00,922 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_035: F1123_2123 is WIDE but F490_1490 is NARROW
+2026-04-10 10:10:00,922 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_038: F49_1049 is WIDE but F300_1300 is NARROW
+2026-04-10 10:10:00,922 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_039: F1000_2000 is NARROW but F610_1610 is WIDE
+2026-04-10 10:10:00,923 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_039: F610_1610 is WIDE but F1662_2662 is NARROW
+2026-04-10 10:10:00,923 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_040: F1031_2031 is NARROW but F824_1824 is WIDE
+2026-04-10 10:10:00,923 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_042: F863_1863 is WIDE but F1559_2559 is NARROW
+2026-04-10 10:10:00,923 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_046: F1421_2421 is NARROW but F462_1462 is WIDE
+2026-04-10 10:10:00,924 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_049: F45_1045 is NARROW but F1124_2124 is WIDE
+2026-04-10 10:10:00,924 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_050: F39_1039 is NARROW but F51_1051 is WIDE
+2026-04-10 10:10:00,924 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_050: F51_1051 is WIDE but F1588_2588 is NARROW
+2026-04-10 10:10:00,925 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_052: F755_1755 is NARROW but F131_1131 is WIDE
+2026-04-10 10:10:00,925 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_053: F326_1326 is NARROW but F1179_2179 is WIDE
+2026-04-10 10:10:00,925 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_053: F1179_2179 is WIDE but F562_1562 is NARROW
+2026-04-10 10:10:00,925 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_055: F835_1835 is NARROW but F1975_2975 is WIDE
+2026-04-10 10:10:00,925 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_061: F1266_2266 is NARROW but F113_1113 is WIDE
+2026-04-10 10:10:00,926 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_063: F1437_2437 is NARROW but F1844_2844 is WIDE
+2026-04-10 10:10:00,926 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_064: F1213_2213 is NARROW but F1707_2707 is WIDE
+2026-04-10 10:10:00,926 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_064: F1707_2707 is WIDE but F1656_2656 is NARROW
+2026-04-10 10:10:00,926 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_067: F374_1374 is NARROW but F1039_2039 is WIDE
+2026-04-10 10:10:00,926 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_068: F474_1474 is NARROW but F50_1050 is WIDE
+2026-04-10 10:10:00,928 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_070: F1803_2803 is NARROW but F1901_2901 is WIDE
+2026-04-10 10:10:00,928 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_072: F2090_3090 is NARROW but F392_1392 is WIDE
+2026-04-10 10:10:00,928 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_073: F984_1984 is WIDE but F298_1298 is NARROW
+2026-04-10 10:10:00,928 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_073: F298_1298 is NARROW but F2064_3064 is WIDE
+2026-04-10 10:10:00,928 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_073: F2064_3064 is WIDE but F512_1512 is NARROW
+2026-04-10 10:10:00,929 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_074: F2075_3075 is NARROW but F224_1224 is WIDE
+2026-04-10 10:10:00,929 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_074: F224_1224 is WIDE but F1481_2481 is NARROW
+2026-04-10 10:10:00,929 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_075: F535_1535 is NARROW but F967_1967 is WIDE
+2026-04-10 10:10:00,930 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_075: F967_1967 is WIDE but F1790_2790 is NARROW
+2026-04-10 10:10:00,930 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_076: F353_1353 is NARROW but F765_1765 is WIDE
+2026-04-10 10:10:00,930 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_076: F1845_2845 is WIDE but F1487_2487 is NARROW
+2026-04-10 10:10:00,930 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_078: F947_1947 is NARROW but F1037_2037 is WIDE
+2026-04-10 10:10:00,930 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_078: F1037_2037 is WIDE but F1100_2100 is NARROW
+2026-04-10 10:10:00,931 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_080: F1602_2602 is NARROW but F111_1111 is WIDE
+2026-04-10 10:10:00,931 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_088: F909_1909 is NARROW but F572_1572 is WIDE
+2026-04-10 10:10:00,931 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_088: F572_1572 is WIDE but F14_1014 is NARROW
+2026-04-10 10:10:00,931 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_089: F1065_2065 is WIDE but F1090_2090 is NARROW
+2026-04-10 10:10:00,931 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_090: F1103_2103 is NARROW but F8_1008 is WIDE
+2026-04-10 10:10:00,933 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_095: F617_1617 is NARROW but F1016_2016 is WIDE
+2026-04-10 10:10:00,933 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_095: F1016_2016 is WIDE but F1104_2104 is NARROW
+2026-04-10 10:10:00,933 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_096: F380_1380 is WIDE but F1206_2206 is NARROW
+2026-04-10 10:10:00,933 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_097: F1563_2563 is NARROW but F763_1763 is WIDE
+2026-04-10 10:10:00,933 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_097: F763_1763 is WIDE but F299_1299 is NARROW
+2026-04-10 10:10:00,934 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_098: F1470_2470 is NARROW but F92_1092 is WIDE
+2026-04-10 10:10:00,934 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_098: F92_1092 is WIDE but F2033_3033 is NARROW
+2026-04-10 10:10:00,934 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_102: F1034_2034 is WIDE but F1596_2596 is NARROW
+2026-04-10 10:10:00,934 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_103: F1040_2040 is NARROW but F1978_2978 is WIDE
+2026-04-10 10:10:00,934 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_103: F1978_2978 is WIDE but F55_1055 is NARROW
+2026-04-10 10:10:00,935 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_105: F1731_2731 is WIDE but F2106_3106 is NARROW
+2026-04-10 10:10:00,935 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_109: F1280_2280 is NARROW but F528_1528 is WIDE
+2026-04-10 10:10:00,935 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_109: F528_1528 is WIDE but F310_1310 is NARROW
+2026-04-10 10:10:00,935 - ERROR - exporter -   [TYPE_MISMATCH] Tail SPARE_111: F1993_2993 is NARROW but F1177_2177 is WIDE
+2026-04-10 10:10:00,997 - INFO - exporter - SUCCESS: Operational schedule saved to: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\Final_Operational_Schedule.csv
+2026-04-10 10:10:00,997 - INFO - exporter - Coverage: 1710 flights on physical tails | 399 flights on spare tails | 2109 total (81.1% physical coverage)
+2026-04-10 10:10:00,998 - WARNING - exporter - OCC ACTION REQUIRED: 115 spare tail(s) used for 399 flight(s). Review SPARE_REQUIRED rows in the output CSV.
+2026-04-10 10:10:01,000 - INFO - main - --- FINAL DISPATCH PREVIEW (first 5 tails) ---
+2026-04-10 10:10:01,001 - INFO - main -   Aircraft [VT077X]: F219_1219 -> F792_1792 -> F2008_3008 -> F1082_2082 -> F404_1404
+2026-04-10 10:10:01,001 - INFO - main -   Aircraft [VT078X]: F1304_2304 -> F1983_2983 -> F69_1069 -> F416_1416 -> F2072_3072
+2026-04-10 10:10:01,002 - INFO - main -   Aircraft [VT079X]: F1539_2539 -> F1138_2138 -> F1325_2325 -> F675_1675 -> F275_1275
+2026-04-10 10:10:01,002 - INFO - main -   Aircraft [VT240X]: F399_1399 -> F1725_2725 -> F2063_3063 -> F837_1837
+2026-04-10 10:10:01,002 - INFO - main -   Aircraft [VT241X]: F1799_2799 -> F565_1565 -> F986_1986 -> F1931_2931
+2026-04-10 10:10:01,002 - INFO - main - ============================================================
+2026-04-10 10:10:01,003 - INFO - main -   Pipeline Execution Finished Successfully
+2026-04-10 10:10:01,003 - INFO - main - ============================================================

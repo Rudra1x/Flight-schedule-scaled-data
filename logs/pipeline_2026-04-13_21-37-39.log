@@ -1,0 +1,83 @@
+2026-04-13 21:37:40,149 - INFO - main - ============================================================
+2026-04-13 21:37:40,149 - INFO - main -   PURE QUANTUM Tail Assignment Pipeline
+2026-04-13 21:37:40,151 - INFO - main - ============================================================
+2026-04-13 21:37:40,151 - INFO - data_processor - Loading data from: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\data\Synthetic_Indigo_Error_Free_2.csv
+2026-04-13 21:37:40,160 - INFO - data_processor - Required column check passed.
+2026-04-13 21:37:40,162 - INFO - data_processor - Null value check passed.
+2026-04-13 21:37:40,163 - INFO - data_processor - Engineering datetime features, unique flight IDs, and aircraft type...
+2026-04-13 21:37:40,174 - INFO - data_processor - Total flights loaded: 2120
+2026-04-13 21:37:40,175 - INFO - data_processor -   NARROW: 1748 flights
+2026-04-13 21:37:40,177 - INFO - data_processor -   WIDE: 372 flights
+2026-04-13 21:37:40,177 - INFO - data_processor - Fleet: 350 unique tails | Airports: 14 | Date: 2025-03-01
+2026-04-13 21:37:40,178 - INFO - graph_builder - Executing Feasibility Filtering (vectorized)...
+2026-04-13 21:37:40,286 - INFO - graph_builder - Feasibility filter complete: 82,124 feasible edges (from 2120 flights, 4,494,400 theoretical combinations)
+2026-04-13 21:37:40,300 - INFO - graph_builder - Chain-starters (no incoming edge): 339 | Chain-enders (no outgoing edge): 208
+2026-04-13 21:37:40,301 - INFO - graph_builder - Theoretical minimum LNS orphan chains: max(0, chain-starters - fleet_size) = max(0, 339 - 350) = 0
+2026-04-13 21:37:40,305 - INFO - graph_builder - Constructing NetworkX Directed Graph...
+2026-04-13 21:37:44,478 - INFO - graph_builder - Graph built: 2,120 nodes | 82,124 edges
+2026-04-13 21:37:44,481 - INFO - decomposition - Slicing graph into 6.0-hour windows with 1.5-hour overlaps...
+2026-04-13 21:37:44,608 - INFO - decomposition - Created 5 overlapping time windows.
+2026-04-13 21:37:44,676 - DEBUG - decomposition -   Window 1: 642 NARROW nodes, 135 WIDE nodes
+2026-04-13 21:37:44,813 - DEBUG - decomposition - Window 1: all 27 clusters are type-pure.
+2026-04-13 21:37:44,847 - DEBUG - decomposition -   Window 2: 796 NARROW nodes, 173 WIDE nodes
+2026-04-13 21:37:45,100 - DEBUG - decomposition - Window 2: all 27 clusters are type-pure.
+2026-04-13 21:37:45,131 - DEBUG - decomposition -   Window 3: 752 NARROW nodes, 162 WIDE nodes
+2026-04-13 21:37:45,347 - DEBUG - decomposition - Window 3: all 28 clusters are type-pure.
+2026-04-13 21:37:45,363 - DEBUG - decomposition -   Window 4: 524 NARROW nodes, 109 WIDE nodes
+2026-04-13 21:37:45,515 - DEBUG - decomposition - Window 4: all 27 clusters are type-pure.
+2026-04-13 21:37:45,517 - DEBUG - decomposition -   Window 5: 119 NARROW nodes, 25 WIDE nodes
+2026-04-13 21:37:45,523 - DEBUG - decomposition - Window 5: all 0 clusters are type-pure.
+2026-04-13 21:37:45,523 - INFO - main - Phase 4: PURE QUBO annealing...
+2026-04-13 21:38:55,663 - INFO - main - Phase 5: Route Stitching...
+2026-04-13 21:38:55,672 - INFO - route_stitcher - Chain sanitizer: all 589 chains are internally type-pure.
+2026-04-13 21:38:55,673 - INFO - main - Phase 11: PURE QUANTUM Tail Assignment...
+2026-04-13 21:38:55,674 - INFO - tail_assigner - Starting PURE QUANTUM Tail Assignment Phase...
+2026-04-13 21:38:55,674 - INFO - tail_assigner - Running Fragment Combiner to condense routes...
+2026-04-13 21:38:56,257 - INFO - tail_assigner - Condensed 589 fragments into 470 full-day routes.
+2026-04-13 21:38:56,278 - WARNING - tail_assigner - QUANTUM ORPHANS: 120 routes could not fit into the 350-plane fleet.
+2026-04-13 21:38:56,279 - INFO - tail_assigner - Successfully mapped 350 QUBO routes to physical aircraft.
+2026-04-13 21:38:56,279 - INFO - main - Phase 13: Rescuing orphans with LNS...
+2026-04-13 21:38:56,279 - INFO - iterative_optimizer - Starting Advanced LNS Loop. Iterations: 3
+2026-04-13 21:38:56,436 - INFO - iterative_optimizer - Iteration 1 complete. Remaining orphans: 120
+2026-04-13 21:38:56,485 - INFO - iterative_optimizer - Iteration 2 complete. Remaining orphans: 120
+2026-04-13 21:38:56,533 - INFO - iterative_optimizer - Iteration 3 complete. Remaining orphans: 120
+2026-04-13 21:38:56,534 - INFO - main - Final Step: Exporting schedule...
+2026-04-13 21:38:56,534 - INFO - exporter - Translating math variables to operational schedule format...
+2026-04-13 21:38:56,535 - INFO - exporter - Running post-pipeline schedule validator...
+2026-04-13 21:38:56,559 - ERROR - exporter - SCHEDULE VALIDATION FAILED — 32 violation(s) found:
+2026-04-13 21:38:56,561 - ERROR - exporter -   [TAT_VIOLATION] Tail VT018X: F846_1846->F643_1643: TAT=9.0 min < 35 min
+2026-04-13 21:38:56,561 - ERROR - exporter -   [TAT_VIOLATION] Tail VT019X: F1424_2424->F1596_2596: TAT=33.0 min < 35 min
+2026-04-13 21:38:56,562 - ERROR - exporter -   [TAT_VIOLATION] Tail VT038X: F814_1814->F1125_2125: TAT=12.0 min < 35 min
+2026-04-13 21:38:56,562 - ERROR - exporter -   [TAT_VIOLATION] Tail VT043X: F687_1687->F1720_2720: TAT=12.0 min < 35 min
+2026-04-13 21:38:56,562 - ERROR - exporter -   [TAT_VIOLATION] Tail VT051X: F537_1537->F1772_2772: TAT=15.0 min < 35 min
+2026-04-13 21:38:56,562 - ERROR - exporter -   [TAT_VIOLATION] Tail VT175X: F1981_2981->F1020_2020: TAT=25.0 min < 35 min
+2026-04-13 21:38:56,563 - ERROR - exporter -   [DUPLICATE] Flight F1398_2398 assigned to 2 tails
+2026-04-13 21:38:56,563 - ERROR - exporter -   [DUPLICATE] Flight F2046_3046 assigned to 2 tails
+2026-04-13 21:38:56,563 - ERROR - exporter -   [DUPLICATE] Flight F1147_2147 assigned to 2 tails
+2026-04-13 21:38:56,564 - ERROR - exporter -   [DUPLICATE] Flight F2035_3035 assigned to 2 tails
+2026-04-13 21:38:56,564 - ERROR - exporter -   [DUPLICATE] Flight F726_1726 assigned to 2 tails
+2026-04-13 21:38:56,564 - ERROR - exporter -   [DUPLICATE] Flight F1193_2193 assigned to 2 tails
+2026-04-13 21:38:56,565 - ERROR - exporter -   [DUPLICATE] Flight F1309_2309 assigned to 2 tails
+2026-04-13 21:38:56,565 - ERROR - exporter -   [DUPLICATE] Flight F1393_2393 assigned to 2 tails
+2026-04-13 21:38:56,565 - ERROR - exporter -   [DUPLICATE] Flight F2072_3072 assigned to 2 tails
+2026-04-13 21:38:56,566 - ERROR - exporter -   [DUPLICATE] Flight F838_1838 assigned to 2 tails
+2026-04-13 21:38:56,566 - ERROR - exporter -   [DUPLICATE] Flight F119_1119 assigned to 2 tails
+2026-04-13 21:38:56,566 - ERROR - exporter -   [DUPLICATE] Flight F294_1294 assigned to 2 tails
+2026-04-13 21:38:56,567 - ERROR - exporter -   [DUPLICATE] Flight F1273_2273 assigned to 2 tails
+2026-04-13 21:38:56,567 - ERROR - exporter -   [DUPLICATE] Flight F404_1404 assigned to 2 tails
+2026-04-13 21:38:56,567 - ERROR - exporter -   [DUPLICATE] Flight F173_1173 assigned to 2 tails
+2026-04-13 21:38:56,567 - ERROR - exporter -   [DUPLICATE] Flight F2096_3096 assigned to 2 tails
+2026-04-13 21:38:56,567 - ERROR - exporter -   [DUPLICATE] Flight F1623_2623 assigned to 2 tails
+2026-04-13 21:38:56,567 - ERROR - exporter -   [DUPLICATE] Flight F507_1507 assigned to 2 tails
+2026-04-13 21:38:56,569 - ERROR - exporter -   [DUPLICATE] Flight F1027_2027 assigned to 2 tails
+2026-04-13 21:38:56,569 - ERROR - exporter -   [DUPLICATE] Flight F850_1850 assigned to 2 tails
+2026-04-13 21:38:56,569 - ERROR - exporter -   [DUPLICATE] Flight F263_1263 assigned to 2 tails
+2026-04-13 21:38:56,569 - ERROR - exporter -   [DUPLICATE] Flight F748_1748 assigned to 2 tails
+2026-04-13 21:38:56,569 - ERROR - exporter -   [DUPLICATE] Flight F1754_2754 assigned to 2 tails
+2026-04-13 21:38:56,570 - ERROR - exporter -   [DUPLICATE] Flight F844_1844 assigned to 2 tails
+2026-04-13 21:38:56,570 - ERROR - exporter -   [DUPLICATE] Flight F921_1921 assigned to 2 tails
+2026-04-13 21:38:56,570 - ERROR - exporter -   [DUPLICATE] Flight F975_1975 assigned to 2 tails
+2026-04-13 21:38:56,632 - INFO - exporter - SUCCESS: Operational schedule saved to: D:\QUANTUM COMPUTING\Industry Projects\Data Analysis and Data Science\Quantum Advantage\Flight assignment large data\Flight-schedule-scaled-data\outputs\Final_Operational_Schedule.csv
+2026-04-13 21:38:56,633 - INFO - exporter - Coverage: 1698 flights on physical tails | 444 flights on spare tails | 2142 total (79.3% physical coverage)
+2026-04-13 21:38:56,633 - WARNING - exporter - OCC ACTION REQUIRED: 120 spare tail(s) used for 444 flight(s). Review SPARE_REQUIRED rows in the output CSV.
+2026-04-13 21:38:56,634 - INFO - main - Pipeline Execution Finished Successfully
